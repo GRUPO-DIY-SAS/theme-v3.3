@@ -56,6 +56,7 @@
         },
         "live_view_rzDP6G": {
           "type": "_product-live-view",
+          "disabled": true,
           "settings": {
             "min_number": 10,
             "max_number": 40,
@@ -92,7 +93,7 @@
           "blocks": {}
         },
         "rapi_rapi_bundle_FtiRHf": {
-          "type": "shopify://apps/rapi/blocks/rapi-bundle/99617c17-a32b-4e70-a883-7a155610d032",
+          "type": "shopify://apps/rapid-bundle/blocks/rapi-bundle/99617c17-a32b-4e70-a883-7a155610d032",
           "settings": {
             "product": "{{closest.product}}"
           }
@@ -170,6 +171,7 @@
           "name": "t:blocks.product.delivery_return.name",
           "settings": {
             "enable_widget": true,
+            "use_theme_defaults": true,
             "cutoff_title": "Horario de Corte",
             "cutoff_hour": 13,
             "shipping_title": "Envío Gratis",
@@ -208,7 +210,8 @@
             "open_manual": false,
             "heading_nota": "Nota Importante",
             "open_nota": false,
-            "nota_titulo": "Nota Importante"
+            "nota_titulo": "Nota Importante",
+            "warning_image": "shopify://shop_images/advertencias-nicotina-6b0df2b45dd72.webp"
           },
           "blocks": {}
         }
