@@ -109,21 +109,12 @@
       {%- if item.properties.size != 0 -%}</div>{%- endif -%}
     </div>
     {%- comment -%}
-      Los packs de Rapi (Duo, Trio, Caja x 5...) llegan al carrito como un descuento automático
-      de línea, pero la ficha los vende como una presentación con su precio total («Duo
-      $171.000»). Por eso la línea de un pack muestra el total de la línea, sin tachar el
-      original, y las demás siguen con el precio por unidad. El monto descontado solo aparece
-      cuando el cliente aplicó un código.
+      Cada línea muestra su total (precio final por cantidad), como la página del carrito en
+      móvil y el checkout, para que los precios a la vista sumen el total parcial. Así un pack
+      de Rapi (Duo, Trio, Caja x 5...), que llega como un descuento automático de línea, sale
+      con el precio de la presentación que vende la ficha («Duo $171.000») y sin tachar el
+      original. El monto descontado solo aparece cuando el cliente aplicó un código.
     {%- endcomment -%}
-    {%- liquid
-      assign shown_price = item.final_price
-      for discount in item.line_level_discount_allocations
-        if discount.discount_application.type != 'discount_code'
-          assign shown_price = item.final_line_price
-          break
-        endif
-      endfor
-    -%}
     <ul
       class="discounts list-unstyled fs-small light-dark-grey"
       role="list"
@@ -151,26 +142,27 @@
       <div class="minicart__item-prices mt-3 flex flex-wrap grow-1">
         {%- assign current_variant = item.variant -%}
         {%- if item.original_price == item.final_price and current_variant.compare_at_price > current_variant.price -%}
+          {%- assign compare_at_line_price = current_variant.compare_at_price | times: item.quantity -%}
           <span class="minicart__item-price minicart__item-regular-price heading_weight primary-color me-3">
             {% if show_currency_code %}
-              {{ current_variant.price | money_with_currency }}
+              {{ item.final_line_price | money_with_currency }}
             {% else %}
-              {{ current_variant.price | money }}
+              {{ item.final_line_price | money }}
             {% endif %}
           </span>
           <s class="minicart__item-original-price">
             {% if show_currency_code %}
-              {{ current_variant.compare_at_price | money_with_currency }}
+              {{ compare_at_line_price | money_with_currency }}
             {% else %}
-              {{ current_variant.compare_at_price | money }}
+              {{ compare_at_line_price | money }}
             {% endif %}
           </s>
         {%- else -%}
           <span class="minicart__item-price text-color-original-price heading-style">
             {% if show_currency_code %}
-              {{ shown_price | money_with_currency }}
+              {{ item.final_line_price | money_with_currency }}
             {% else %}
-              {{ shown_price | money }}
+              {{ item.final_line_price | money }}
             {% endif %}
           </span>
         {%- endif -%}
