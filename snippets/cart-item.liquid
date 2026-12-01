@@ -109,11 +109,21 @@
       {%- if item.properties.size != 0 -%}</div>{%- endif -%}
     </div>
     {%- comment -%}
-      Los packs de Rapi (Duo, Trio) llegan al carrito como un descuento automático de línea,
-      pero la ficha los vende a precio final («Duo $171.000»). Por eso la línea muestra el
-      precio final sin tachar el original, y el monto descontado solo aparece cuando el
-      cliente aplicó un código.
+      Los packs de Rapi (Duo, Trio, Caja x 5...) llegan al carrito como un descuento automático
+      de línea, pero la ficha los vende como una presentación con su precio total («Duo
+      $171.000»). Por eso la línea de un pack muestra el total de la línea, sin tachar el
+      original, y las demás siguen con el precio por unidad. El monto descontado solo aparece
+      cuando el cliente aplicó un código.
     {%- endcomment -%}
+    {%- liquid
+      assign shown_price = item.final_price
+      for discount in item.line_level_discount_allocations
+        if discount.discount_application.type != 'discount_code'
+          assign shown_price = item.final_line_price
+          break
+        endif
+      endfor
+    -%}
     <ul
       class="discounts list-unstyled fs-small light-dark-grey"
       role="list"
@@ -158,9 +168,9 @@
         {%- else -%}
           <span class="minicart__item-price text-color-original-price heading-style">
             {% if show_currency_code %}
-              {{ item.final_price | money_with_currency }}
+              {{ shown_price | money_with_currency }}
             {% else %}
-              {{ item.final_price | money }}
+              {{ shown_price | money }}
             {% endif %}
           </span>
         {%- endif -%}
