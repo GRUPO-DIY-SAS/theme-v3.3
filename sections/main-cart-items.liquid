@@ -340,6 +340,11 @@
                               </dl>
                               <p class="product-option my-0">{{ item.selling_plan_allocation.selling_plan.name }}</p>
                             {% endif %}
+                            {%- comment -%}
+                              Igual que en snippets/cart-item.liquid: los packs de Rapi se venden a precio
+                              final, así que la fila no tacha el precio original y el monto descontado solo
+                              aparece cuando el cliente aplicó un código.
+                            {%- endcomment -%}
                             <ul
                               class="discounts list-unstyled fs-small light-dark-grey"
                               role="list"
@@ -357,7 +362,9 @@
                                     <path fill-rule="evenodd" clip-rule="evenodd" d="M7 0h3a2 2 0 012 2v3a1 1 0 01-.3.7l-6 6a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4l6-6A1 1 0 017 0zm2 2a1 1 0 102 0 1 1 0 00-2 0z" fill="currentColor">
                                   </svg>
                                   {{ discount.discount_application.title }}
-                                  (-{{ discount.amount | money }})
+                                  {% if discount.discount_application.type == 'discount_code' -%}
+                                    (-{{ discount.amount | money }})
+                                  {%- endif %}
                                 </li>
                               {%- endfor -%}
                             </ul>
@@ -365,38 +372,13 @@
                         </td>
                         <td class="border-0 border-bottom py-30 cart__page-price px-10">
                           <div class="cart-item__price-wrapper heading-style">
-                            {%- if item.original_price != item.final_price -%}
-                              <div class="cart-item__discounted-prices">
-                                <span class="visually-hidden">
-                                  {{ 'products.product.price.regular_price' | t }}
-                                </span>
-                                <s class="cart-item__old-price product-option">
-                                  {% if settings.currency_code_enabled %}
-                                    {{ item.original_price | money_with_currency }}
-                                  {% else %}
-                                    {{ item.original_price | money }}
-                                  {% endif %}
-                                </s>
-                                <span class="visually-hidden">
-                                  {{ 'products.product.price.sale_price' | t }}
-                                </span>
-                                <strong class="cart-item__final-price product-option">
-                                  {% if settings.currency_code_enabled %}
-                                    {{ item.final_price | money_with_currency }}
-                                  {% else %}
-                                    {{ item.final_price | money }}
-                                  {% endif %}
-                                </strong>
-                              </div>
-                            {%- else -%}
-                              <div class="product-option">
-                                {% if settings.currency_code_enabled %}
-                                  {{ item.original_price | money_with_currency }}
-                                {% else %}
-                                  {{ item.original_price | money }}
-                                {% endif %}
-                              </div>
-                            {% endif %}
+                            <div class="product-option">
+                              {% if settings.currency_code_enabled %}
+                                {{ item.final_price | money_with_currency }}
+                              {% else %}
+                                {{ item.final_price | money }}
+                              {% endif %}
+                            </div>
                           </div>
                         </td>
                         {% if show_quantity %}
@@ -457,28 +439,13 @@
                           data-title="{{ 'general.cart.headings.total' | t }}"
                         >
                           <div class="cart-item__price-wrapper heading-style">
-                            {%- if item.original_line_price != item.final_line_price -%}
-                              <dl class="cart-item__discounted-prices">
-                                <dt class="visually-hidden">
-                                  {{ 'products.product.price.sale_price' | t }}
-                                </dt>
-                                <dd class="price price--end">
-                                  {% if settings.currency_code_enabled %}
-                                    {{ item.final_line_price | money_with_currency }}
-                                  {% else %}
-                                    {{ item.final_line_price | money }}
-                                  {% endif %}
-                                </dd>
-                              </dl>
-                            {%- else -%}
-                              <span class="price price--end">
-                                {% if settings.currency_code_enabled %}
-                                  {{ item.original_line_price | money_with_currency }}
-                                {% else %}
-                                  {{ item.original_line_price | money }}
-                                {% endif %}
-                              </span>
-                            {% endif %}
+                            <span class="price price--end">
+                              {% if settings.currency_code_enabled %}
+                                {{ item.final_line_price | money_with_currency }}
+                              {% else %}
+                                {{ item.final_line_price | money }}
+                              {% endif %}
+                            </span>
 
                             {%- if item.variant.available and item.unit_price_measurement -%}
                               <div class="unit-price caption">
