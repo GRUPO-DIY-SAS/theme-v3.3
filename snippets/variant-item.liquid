@@ -1,0 +1,175 @@
+{%- comment -%}
+  Tarjeta de una sola variante (un SKU) de un producto.
+
+  Una colección de Shopify lista productos, no variantes. Esta tarjeta deja mostrar cada
+  referencia por separado sin crear productos nuevos: usa la imagen, el precio y la
+  disponibilidad de la variante, enlaza a la ficha con esa variante ya elegida y agrega al
+  carrito ese mismo SKU. Lleva las clases de snippets/product-item.liquid para verse igual que
+  las demás tarjetas; el precio va aquí porque snippets/price.liquid solo recibe un producto.
+
+  Acepta:
+  - card_product: {Object} producto dueño de la variante
+  - card_variant: {Object} variante que se muestra
+  - section_id: {String} id de la sección, para que el id del formulario sea único
+  - show_product_title: {Boolean} muestra el nombre del producto sobre el de la referencia
+  - container, colunm, colunm_mobile, padding: medidas de la cuadrícula, para los tamaños de imagen
+
+  Uso:
+  {% render 'variant-item', card_product: product, card_variant: variant, section_id: section.id %}
+{%- endcomment -%}
+{%- liquid
+  assign theme_st = settings
+  assign card_media = card_variant.featured_media | default: card_product.featured_media
+  assign ratio = '3/4'
+  case theme_st.product_image_ratio
+    when 'square'
+      assign ratio = '1/1'
+    when 'landscape'
+      assign ratio = '4/3'
+    when 'portrait'
+      assign ratio = '3/4'
+    when 'adapt'
+      assign ratio = card_media.aspect_ratio | default: 1
+    else
+      if theme_st.product_custom_ratio != blank
+        assign ratio = theme_st.product_custom_ratio | replace: ':', '/'
+      endif
+  endcase
+  assign variant_name = card_variant.options | join: ' · '
+  assign full_name = card_product.title | append: ' ' | append: variant_name
+  if card_product.has_only_default_variant
+    assign variant_name = card_product.title
+    assign full_name = card_product.title
+  endif
+  assign money_price = card_variant.price | money
+  assign money_compare = card_variant.compare_at_price | money
+  if theme_st.show_currency_code
+    assign money_price = card_variant.price | money_with_currency
+    assign money_compare = card_variant.compare_at_price | money_with_currency
+  endif
+  assign form_id = 'variant-add-' | append: section_id | append: '-' | append: card_variant.id
+  assign add_label = 'products.product.actions.add_to_cart.default.label' | t
+  unless card_variant.available
+    assign add_label = 'products.product.actions.add_to_cart.sold_out.label' | t
+  endunless
+-%}
+<div
+  class="product-item product__item-js variant-item{% unless card_variant.available %} variant-item--sold-out{% endunless %} style-as-{{ theme_st.product_style }}"
+  data-update-url="false"
+  data-variant-id="{{ card_variant.id }}"
+>
+  <div class="product-item__wrapper block {{ theme_st.product_hover_effect }} product-grid">
+    <div class="product-item__inner hover-effect overflow-hidden relative">
+      <a
+        draggable="false"
+        href="{{ card_variant.url }}"
+        aria-label="{{ full_name | escape }}"
+        class="product__media product-item__media--ratio rounded block"
+        style="--aspect-ratio: {{ ratio }};"
+      >
+        {%- if card_media != blank -%}
+          {%- assign image_alt = card_media.alt | default: full_name | escape -%}
+          {% render 'responsive-image',
+            type: 'product',
+            class: 'product-image first-image',
+            image: card_media,
+            image_alt: image_alt,
+            container: container,
+            colunm: colunm,
+            colunm_mobile: colunm_mobile,
+            padding: padding,
+            custom_widths: '720, 550, 480, 400, 320, 240, 185, 160, 120, 90'
+          %}
+        {%- else -%}
+          {% render 'placeholder-render', class: 'rounded' %}
+        {%- endif -%}
+      </a>
+      {%- if card_variant.available == false and theme_st.show_sold_out -%}
+        <div
+          class="product__badges fs-small flex flex-column flex-wrap gap-custom pointer-none absolute top-sm-15 top-10 left-sm-15 left-10"
+          style="--gap: 3;"
+        >
+          <div
+            class="product__badges-sold-out product__badges-inner align-self-start px-15 sold-out inline-flex content-center subheading_weight text-center lh-normal"
+            style="--badges-color: {{ theme_st.sold_out_color }};--badges-bg:{{ theme_st.sold_out_background }};"
+          >
+            {{ 'products.product.sold_out' | t }}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="product-item__information word-break text-{{ theme_st.product_alignment }} mt-15">
+      {%- if show_product_title and card_product.has_only_default_variant == false -%}
+        <div class="product-item__vendor dark-grey">{{ card_product.title }}</div>
+      {%- endif -%}
+      <a
+        aria-label="{{ full_name | escape }}"
+        class="product-item__name {{ theme_st.product_name_text_transform }} heading-style no-underline fs-custom fw-custom block lh-normal"
+        style="--font-weight: {{ theme_st.product_font_weight }};--font-size: {{ theme_st.product_size }};"
+        href="{{ card_variant.url }}"
+      >
+        {{- variant_name -}}
+      </a>
+      {%- if theme_st.hidden_price != true -%}
+        <div
+          class="product-item__price justify-content-{{ theme_st.product_alignment }} fs-custom fw-custom flex gap-custom lh-normal"
+          style="--font-size: {{ theme_st.price_size }}; --gap: 3px;--heading-weight: {{ theme_st.price_font_weight }}"
+        >
+          <div class="card-product-price flex align-center flex-wrap gap-5 relative">
+            {%- if card_variant.compare_at_price > card_variant.price -%}
+              <div class="price-regular primary-color">
+                <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+                <span class="price heading_weight primary-color price-same-style price--special">
+                  {{- money_price -}}
+                </span>
+              </div>
+              <div class="price-regular">
+                <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                <s class="price-item compare-price dark-grey">{{ money_compare }}</s>
+              </div>
+            {%- else -%}
+              <div class="price-regular">
+                <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                <span class="price price-same-style heading-style">{{ money_price }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+      {%- if theme_st.show_add_cart and theme_st.enable_catalog_mode == false -%}
+        <product-form class="product-item__product-form variant-item__form block mt-10">
+          {%- form 'product',
+            card_product,
+            id: form_id,
+            class: 'form',
+            novalidate: 'novalidate',
+            data-type: 'add-to-cart-form'
+          -%}
+            <input type="hidden" name="id" value="{{ card_variant.id }}" disabled>
+            <button
+              id="{{ form_id }}-submit"
+              type="submit"
+              name="add"
+              class="product-item__button-submit bls-add-cart-list pointer transition-btn btn-primary block relative text-center w-full"
+              aria-haspopup="dialog"
+              aria-live="polite"
+              aria-label="{{ add_label }}: {{ full_name | escape }}"
+              data-sold-out-message="true"
+              {% unless card_variant.available %}
+                disabled
+              {% endunless %}
+            >
+              <span class="hidden-on-load btn-action">{{ add_label }}</span>
+              <span class="sold-out-message hidden hidden-on-load">
+                {{ 'products.product.actions.add_to_cart.sold_out.label' | t }}
+              </span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="spin opacity-0 icon-load">
+                <use href="#icon-load"></use>
+              </svg>
+            </button>
+          {%- endform -%}
+        </product-form>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
