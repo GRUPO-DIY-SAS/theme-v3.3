@@ -265,6 +265,23 @@
                   </div>
                 {%- endfor -%}
               </div>
+              {%- comment -%}
+                Las referencias van dentro de esta sección, y no en una aparte, para que los filtros,
+                el orden y la paginación las vuelvan a pintar junto con la cuadrícula.
+              {%- endcomment -%}
+              {%- if section_st.variant_cards -%}
+                {% render 'variant-groups',
+                  products: collection.products,
+                  section_id: section.id,
+                  heading: section_st.variant_cards_heading,
+                  sold_out: section_st.variant_cards_sold_out,
+                  columns: products_column,
+                  container: section_width,
+                  colunm: column,
+                  colunm_mobile: section_st.items_per_row_mobile,
+                  padding: section_st.column_gap
+                %}
+              {%- endif -%}
               {%- if paginate.pages > 1 -%}
                 {% render 'pagination',
                   paginate: paginate,
@@ -471,6 +488,43 @@
       "id": "button_show_more",
       "label": "t:sections.collections-list-page.settings.pagination.button_show_more",
       "default": "Show more"
+    },
+    {
+      "type": "header",
+      "content": "Referencias por variante"
+    },
+    {
+      "type": "checkbox",
+      "id": "variant_cards",
+      "label": "Mostrar cada variante en su propia tarjeta",
+      "info": "Debajo de los productos pone una tarjeta por cada variante (cada SKU), con su imagen, precio y disponibilidad. No crea productos nuevos: usa las variantes y el inventario que ya existen. Los filtros de la colección también se aplican a cada referencia.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "variant_cards_heading",
+      "label": "Título de las referencias",
+      "default": "Elige tu referencia"
+    },
+    {
+      "type": "select",
+      "id": "variant_cards_sold_out",
+      "label": "Referencias agotadas",
+      "default": "show",
+      "options": [
+        {
+          "value": "show",
+          "label": "Mostrarlas en su orden"
+        },
+        {
+          "value": "last",
+          "label": "Mostrarlas al final de su producto"
+        },
+        {
+          "value": "hide",
+          "label": "Ocultarlas"
+        }
+      ]
     },
     {
       "type": "header",

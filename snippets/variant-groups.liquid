@@ -1,0 +1,163 @@
+{%- comment -%}
+  Bloque «referencias»: una tarjeta por cada variante (un SKU) de los productos recibidos,
+  agrupadas por producto, sin crear productos nuevos.
+
+  Se pinta dentro de sections/main-collection-product.liquid, debajo de la cuadrícula normal y
+  no en una sección aparte: el script de filtros de la colección solo vuelve a pintar esa
+  sección, así que aquí las referencias se actualizan con los filtros, el orden y la paginación.
+
+  Los filtros de la colección actúan sobre productos. Aquí se repiten sobre cada variante para
+  que una referencia que no cumple el filtro no aparezca aunque su producto sí pase:
+  disponibilidad, opciones de variante y rango de precio.
+
+  Acepta:
+  - products: productos a recorrer (los de la página actual de la colección)
+  - section_id: {String} id de la sección, para que los ids de formulario sean únicos
+  - heading: {String} título del bloque (opcional)
+  - sold_out: {String} referencias agotadas: 'show' (en su orden), 'last' (al final de su producto) o 'hide'
+  - columns: {Number} tarjetas por fila en escritorio
+  - container, colunm, colunm_mobile, padding: medidas de la cuadrícula, para los tamaños de imagen
+
+  Uso:
+  {% render 'variant-groups', products: collection.products, section_id: section.id, heading: 'Elige tu referencia', sold_out: 'show', columns: 4 %}
+{%- endcomment -%}
+{%- liquid
+  assign show_group_titles = false
+  if products.size > 1
+    assign show_group_titles = true
+  endif
+  assign passes = 1
+  if sold_out == 'last'
+    assign passes = 2
+  endif
+  assign columns_mobile = colunm_mobile | plus: 0
+-%}
+{%- capture grid_style -%}
+  --col-desktop: {{ columns }};--col-number: {{ columns_mobile }};{% if columns > 3 %}--col-tablet: 3;{% else %}--col-tablet: {{ columns }};{% endif %}{% if padding < 15 %}--col-gap: {{ padding }}px;{% else %}--col-gap: 15px;--col-gap-desktop: {{ padding }}px;{% endif %}
+{%- endcapture -%}
+{%- capture groups -%}
+  {%- for product in products -%}
+    {%- capture cards -%}
+      {%- for pass in (1..passes) -%}
+        {%- for variant in product.variants -%}
+          {%- liquid
+            assign matches = true
+            for filter in collection.filters
+              if filter.type == 'price_range'
+                if filter.min_value.value != nil and variant.price < filter.min_value.value
+                  assign matches = false
+                endif
+                if filter.max_value.value != nil and variant.price > filter.max_value.value
+                  assign matches = false
+                endif
+                continue
+              endif
+              if filter.active_values.size == 0
+                continue
+              endif
+              if filter.param_name == 'filter.v.availability'
+                assign found = false
+                for active in filter.active_values
+                  if active.value == '1' and variant.available
+                    assign found = true
+                  elsif active.value == '0' and variant.available == false
+                    assign found = true
+                  endif
+                endfor
+                unless found
+                  assign matches = false
+                endunless
+              elsif filter.param_name contains 'filter.v.option.'
+                assign filter_key = filter.param_name | remove_first: 'filter.v.option.' | downcase
+                assign filter_label = filter.label | downcase
+                assign option_position = -1
+                for option in product.options_with_values
+                  assign option_name = option.name | downcase
+                  assign option_handle = option.name | handleize
+                  if option_name == filter_key or option_name == filter_label or option_handle == filter_key
+                    assign option_position = forloop.index0
+                  endif
+                endfor
+                if option_position >= 0
+                  assign variant_value = variant.options[option_position] | downcase
+                  assign found = false
+                  for active in filter.active_values
+                    assign active_value = active.value | downcase
+                    assign active_label = active.label | downcase
+                    if active_value == variant_value or active_label == variant_value
+                      assign found = true
+                    endif
+                  endfor
+                  unless found
+                    assign matches = false
+                  endunless
+                endif
+              endif
+            endfor
+            assign visible = false
+            if matches
+              if pass == 1
+                if variant.available or sold_out == 'show'
+                  assign visible = true
+                endif
+              elsif variant.available == false
+                assign visible = true
+              endif
+            endif
+          -%}
+          {%- if visible -%}
+            <div class="grid__item">
+              {% render 'variant-item',
+                card_product: product,
+                card_variant: variant,
+                section_id: section_id,
+                container: container,
+                colunm: colunm,
+                colunm_mobile: colunm_mobile,
+                padding: padding
+              %}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if cards != blank -%}
+      <div class="variant-grid__group mt-40">
+        {%- if show_group_titles -%}
+          <h3 class="variant-grid__group-title mt-0 mb-20">
+            <a class="no-underline heading-color" href="{{ product.url }}">{{ product.title }}</a>
+          </h3>
+        {%- endif -%}
+        <div class="grid grid-cols gap row-gap-20 row-gap-md-30" style="{{ grid_style | strip | strip_newlines }}">
+          {{ cards }}
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if groups != blank -%}
+  {%- comment -%}
+    El botón ocupa todo el ancho de la tarjeta: con el relleno normal de los botones, «Agregar al
+    carrito» se parte en dos renglones en la cuadrícula de dos columnas del móvil. El primer grupo
+    va más cerca del título que un grupo del anterior.
+  {%- endcomment -%}
+  {%- style -%}
+    .variant-grid .variant-item__form {
+      --btn-padding-x: 1.2rem;
+    }
+    .variant-grid .variant-item__form .product-item__button-submit {
+      white-space: nowrap;
+    }
+    .variant-grid .variant-grid__body > :first-child {
+      margin-top: 2rem;
+    }
+  {%- endstyle -%}
+  <div class="variant-grid mt-40">
+    {%- if heading != blank -%}
+      <h2 class="variant-grid__heading section__header-heading heading-letter-spacing mt-0 mb-0">{{ heading }}</h2>
+    {%- endif -%}
+    <div class="variant-grid__body">
+      {{ groups }}
+    </div>
+  </div>
+{%- endif -%}
