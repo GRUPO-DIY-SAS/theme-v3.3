@@ -455,11 +455,17 @@ var eventCollectionShopify = (function () {
           throw error;
         })
         .finally(() => {
+          // Dos llamadas de este bloque fallaban y cortaban lo que sigue (imágenes y control de
+          // precio no se reiniciaban tras filtrar): con scroll_animation en «none» la etiqueta de
+          // animación existe pero su clase no se carga, y initLazyloadItem pasó a llamarse
+          // initLazyload en utils.js.
           const motionCollection = document.querySelector(".motion-collection");
-          if (motionCollection) {
+          if (motionCollection && typeof motionCollection.reloadAnimationEffect === "function") {
             motionCollection.reloadAnimationEffect();
           }
-          initLazyloadItem();
+          if (typeof initLazyload === "function") {
+            initLazyload();
+          }
           BlsLazyloadImg.init();
           eventCollectionShopify.ionRangeSlider();
         });
