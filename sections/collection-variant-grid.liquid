@@ -1,0 +1,434 @@
+{%- comment -%}
+  Muestra productos de la colección con una tarjeta por variante (un SKU cada una).
+
+  Sirve para marcas cuyos productos están creados como un solo producto con muchas variantes
+  (un sabor y una concentración por variante): la cuadrícula normal de la colección los muestra
+  agrupados, y esta sección los deja recorrer referencia por referencia sin duplicar productos
+  ni inventario.
+
+  Cada instancia es un pasillo: toma todos los productos de la colección, solo los elegidos o
+  todos menos los elegidos. Así una tienda de marca separa, por ejemplo, equipos y consumibles
+  con dos instancias, y un producto nuevo de la colección cae solo en el pasillo que excluye.
+
+  No pagina: recorre los productos directo para que no la mueva el ?page= de la cuadrícula
+  principal cuando van en la misma plantilla. Por eso toma como máximo los primeros 50
+  productos de la colección (cada uno con todas sus variantes).
+{%- endcomment -%}
+{%- liquid
+  assign section_st = section.settings
+  assign items_per_row = section_st.items_per_row
+  assign items_per_row_mobile = section_st.items_per_row_mobile | plus: 0
+  assign column_gap = section_st.column_gap
+  assign sold_out = section_st.sold_out
+  assign aisle_products = collection.products
+  assign except_handles = ''
+  if section_st.products.count > 0
+    if section_st.products_mode == 'except'
+      assign except_handles = section_st.products | map: 'handle'
+    else
+      assign aisle_products = section_st.products
+    endif
+  endif
+  assign aisle_count = 0
+  for product in aisle_products
+    unless except_handles contains product.handle
+      assign aisle_count = aisle_count | plus: 1
+    endunless
+  endfor
+  assign show_group_titles = false
+  if aisle_count > 1 or section_st.show_products
+    assign show_group_titles = true
+  endif
+  assign show_product_title = false
+  if aisle_count > 1 and section_st.group_by_product == false
+    assign show_product_title = true
+  endif
+-%}
+{%- capture grid_style -%}
+  --col-desktop: {{ items_per_row }};--col-number: {{ items_per_row_mobile }};{% if items_per_row > 3 %}--col-tablet: 3;{% else %}--col-tablet: {{ items_per_row }};{% endif %}{% if column_gap < 15 %}--col-gap: {{ column_gap }}px;{% else %}--col-gap: 15px;--col-gap-desktop: {{ column_gap }}px;{% endif %}
+{%- endcapture -%}
+{%- capture product_cards -%}
+  {%- if section_st.show_products -%}
+    {%- for product in aisle_products -%}
+      {%- unless except_handles contains product.handle -%}
+        <div class="grid__item">
+          {% render 'product-item',
+            card_product: product,
+            section_id: section.id,
+            template_enable_action: true,
+            template_enable_price: true,
+            template_enable_product_vendor: true,
+            template_enable_rate: true,
+            template_enable_add_cart: true,
+            template_enable_color_swatches: true,
+            template_enable_product_badges: true,
+            template_enable_product_short_description: true,
+            type: 'grid',
+            indexFor: forloop.index,
+            container: section_st.section_width,
+            colunm: items_per_row,
+            colunm_mobile: items_per_row_mobile,
+            padding: column_gap
+          %}
+        </div>
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture groups -%}
+  {%- if section_st.group_by_product -%}
+    {%- comment -%}
+      Con las agotadas al final, un producto sin ninguna referencia disponible también pasa al
+      final del pasillo: si no, el pasillo puede abrir con una fila entera de «Agotado».
+    {%- endcomment -%}
+    {%- for product_pass in (1..2) -%}
+      {%- for product in aisle_products -%}
+        {%- liquid
+          assign product_turn = false
+          if sold_out == 'last'
+            if product_pass == 1 and product.available
+              assign product_turn = true
+            elsif product_pass == 2 and product.available == false
+              assign product_turn = true
+            endif
+          elsif product_pass == 1
+            assign product_turn = true
+          endif
+          if except_handles contains product.handle
+            assign product_turn = false
+          endif
+        -%}
+        {%- unless product_turn -%}
+          {%- continue -%}
+        {%- endunless -%}
+        {%- capture cards -%}
+          {%- for pass in (1..2) -%}
+            {%- for variant in product.variants -%}
+              {%- liquid
+                assign visible = false
+                if pass == 1
+                  if variant.available or sold_out == 'show'
+                    assign visible = true
+                  endif
+                elsif sold_out == 'last' and variant.available == false
+                  assign visible = true
+                endif
+              -%}
+              {%- if visible -%}
+                <div class="grid__item">
+                  {% render 'variant-item',
+                    card_product: product,
+                    card_variant: variant,
+                    section_id: section.id,
+                    show_product_title: show_product_title,
+                    container: section_st.section_width,
+                    colunm: items_per_row,
+                    colunm_mobile: items_per_row_mobile,
+                    padding: column_gap
+                  %}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if cards != blank -%}
+          <div class="variant-grid__group mt-40">
+            {%- if show_group_titles -%}
+              <h3 class="variant-grid__group-title mt-0 mb-20">
+                <a class="no-underline heading-color" href="{{ product.url }}">{{ product.title }}</a>
+              </h3>
+            {%- endif -%}
+            <div class="grid grid-cols gap row-gap-20 row-gap-md-30" style="{{ grid_style | strip | strip_newlines }}">
+              {{ cards }}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- capture cards -%}
+      {%- for pass in (1..2) -%}
+        {%- for product in aisle_products -%}
+          {%- if except_handles contains product.handle -%}
+            {%- continue -%}
+          {%- endif -%}
+          {%- for variant in product.variants -%}
+            {%- liquid
+              assign visible = false
+              if pass == 1
+                if variant.available or sold_out == 'show'
+                  assign visible = true
+                endif
+              elsif sold_out == 'last' and variant.available == false
+                assign visible = true
+              endif
+            -%}
+            {%- if visible -%}
+              <div class="grid__item">
+                {% render 'variant-item',
+                  card_product: product,
+                  card_variant: variant,
+                  section_id: section.id,
+                  show_product_title: show_product_title,
+                  container: section_st.section_width,
+                  colunm: items_per_row,
+                  colunm_mobile: items_per_row_mobile,
+                  padding: column_gap
+                %}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if cards != blank -%}
+      <div class="variant-grid__group mt-40">
+        <div class="grid grid-cols gap row-gap-20 row-gap-md-30" style="{{ grid_style | strip | strip_newlines }}">
+          {{ cards }}
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if groups != blank or product_cards != blank -%}
+  {%- comment -%}
+    El botón ocupa todo el ancho de la tarjeta: con el relleno normal de los botones, «Agregar al
+    carrito» se parte en dos renglones en la cuadrícula de dos columnas del móvil. El primer
+    bloque del pasillo va pegado al título, sin el margen que separa un grupo del anterior.
+  {%- endcomment -%}
+  {%- style -%}
+    .sec__variant-grid .variant-item__form {
+      --btn-padding-x: 1.2rem;
+    }
+    .sec__variant-grid .variant-item__form .product-item__button-submit {
+      white-space: nowrap;
+    }
+    .sec__variant-grid .variant-grid__body > :first-child {
+      margin-top: 0;
+    }
+  {%- endstyle -%}
+  <div
+    class="section{% if section_st.padding_top < 30 %} pt-min{% endif %}{% if section_st.padding_bottom < 30 %} pb-min{% endif %} sec__variant-grid color-{{ section_st.color_scheme }} gradient"
+    style="--section-pt: {{ section_st.padding_top }}; --section-pb: {{ section_st.padding_bottom }}"
+  >
+    <div class="{{ section_st.section_width }}">
+      {%- if section_st.heading != blank or section_st.description != blank -%}
+        <div class="section__header mb-33 mb-sm-20">
+          {%- if section_st.heading != blank -%}
+            <h2 class="section__header-heading heading-letter-spacing mt-0{% if section_st.description != blank %} mb-10{% else %} mb-0{% endif %}">
+              {{ section_st.heading }}
+            </h2>
+          {%- endif -%}
+          {%- if section_st.description != blank -%}
+            <div class="section__header-des rich__text-m0">{{ section_st.description }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="variant-grid__body">
+        {%- if product_cards != blank -%}
+          <div
+            class="variant-grid__products grid grid-cols gap row-gap-20 row-gap-md-30"
+            style="{{ grid_style | strip | strip_newlines }}"
+          >
+            {{ product_cards }}
+          </div>
+        {%- endif -%}
+        {{ groups }}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Referencias por variante",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Muestra cada variante (cada SKU) de los productos de esta colección como una tarjeta propia. No crea productos nuevos: usa las variantes y el inventario que ya existen. Toma hasta 50 productos de la colección."
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.all.section_width.label",
+      "default": "fluid_container",
+      "options": [
+        {
+          "value": "container",
+          "label": "t:sections.all.section_width.container.label"
+        },
+        {
+          "value": "fluid_container",
+          "label": "t:sections.all.section_width.fluid_container.label"
+        },
+        {
+          "value": "stretch_width",
+          "label": "t:sections.all.section_width.stretch_width.label"
+        },
+        {
+          "value": "full_width",
+          "label": "t:sections.all.section_width.full_width.label"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "default"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section_header.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.all.section_header.heading.label",
+      "default": "Elige tu referencia"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "description",
+      "label": "t:sections.all.section_header.description.label"
+    },
+    {
+      "type": "header",
+      "content": "Productos del pasillo"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Productos",
+      "info": "Vacío: todos los productos de la colección.",
+      "limit": 50
+    },
+    {
+      "type": "select",
+      "id": "products_mode",
+      "label": "Qué hacer con los productos elegidos",
+      "default": "only",
+      "options": [
+        {
+          "value": "only",
+          "label": "Mostrar solo esos"
+        },
+        {
+          "value": "except",
+          "label": "Mostrar todos los de la colección menos esos"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_products",
+      "label": "Mostrar también los productos agrupados",
+      "info": "Pone primero la tarjeta normal de cada producto, con todas sus variantes, y debajo sus referencias una por una.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Referencias"
+    },
+    {
+      "type": "checkbox",
+      "id": "group_by_product",
+      "label": "Agrupar por producto",
+      "info": "Con más de un producto, pone el nombre de cada uno como subtítulo de sus referencias. Sin agrupar, todas van en una sola cuadrícula y cada tarjeta lleva el nombre de su producto.",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "sold_out",
+      "label": "Referencias agotadas",
+      "default": "last",
+      "options": [
+        {
+          "value": "last",
+          "label": "Mostrarlas al final"
+        },
+        {
+          "value": "show",
+          "label": "Mostrarlas en su orden"
+        },
+        {
+          "value": "hide",
+          "label": "Ocultarlas"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "items_per_row",
+      "label": "t:sections.all.items.items_per_row.label",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "t:sections.all.items.column_gap.label",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.mobile_options.label"
+    },
+    {
+      "type": "select",
+      "id": "items_per_row_mobile",
+      "label": "t:sections.all.items.items_per_row.label",
+      "default": "2",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section_padding.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.all.section_padding.top.label",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.all.section_padding.bottom.label",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Referencias por variante"
+    }
+  ]
+}
+{% endschema %}
