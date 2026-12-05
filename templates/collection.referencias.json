@@ -1,5 +1,39 @@
 {
   "sections": {
+    "subcollection": {
+      "type": "subcollection-list",
+      "settings": {
+        "section_width": "fluid_container",
+        "color_scheme": "scheme-3c376871-4978-462b-aa78-be06bb77863d",
+        "heading": "",
+        "description": "<p>Encuentra otros productos relacionados con {{ collection.title }} y todo para vapeo en DIY.</p>",
+        "header_size": "small",
+        "header_alignment": "left",
+        "image_ratio": "adapt",
+        "custom_ratio": "",
+        "items_per_row": 6,
+        "column_gap": 10,
+        "collection_information_position": "below_image",
+        "design": "morden",
+        "text_alignment": "center",
+        "show_product_count": false,
+        "font_size": 14,
+        "font_weight": "heading_weight",
+        "information_spacing": 12,
+        "rounded_image": true,
+        "image_custom_width": true,
+        "image_width": 150,
+        "show_arrow": true,
+        "carousel_pagination": "show_dots_on_mobile",
+        "infinite": false,
+        "autoplay": false,
+        "autorotate_speed": 5,
+        "reveal": false,
+        "items_per_row_mobile": 3,
+        "padding_top": 60,
+        "padding_bottom": 20
+      }
+    },
     "banner": {
       "type": "main-collection-heading",
       "blocks": {
@@ -106,6 +140,7 @@
     }
   },
   "order": [
+    "subcollection",
     "banner",
     "main",
     "descripcion"
