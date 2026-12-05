@@ -1,0 +1,113 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-heading",
+      "blocks": {
+        "breadcrumb_MJHLQb": {
+          "type": "breadcrumb",
+          "settings": {}
+        },
+        "heading_fntt9G": {
+          "type": "heading",
+          "settings": {
+            "page_title": "",
+            "header_size": "default"
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumb_MJHLQb",
+        "heading_fntt9G"
+      ],
+      "settings": {
+        "section_width": "fluid_container",
+        "color_scheme": "default",
+        "alignment": "right",
+        "show_collection_image": false,
+        "overlay_opacity": 0,
+        "height": "adapt",
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
+    },
+    "main": {
+      "type": "main-collection-product",
+      "blocks": {
+        "categories_LYDr6p": {
+          "type": "categories",
+          "settings": {
+            "title": "Categoría",
+            "menu": "main-menu"
+          }
+        },
+        "filter_giBtHK": {
+          "type": "filter",
+          "settings": {}
+        },
+        "image_banner_UUJxtT": {
+          "type": "image_banner",
+          "settings": {
+            "image": "{{ collection.metafields.custom.collection_image_icon.value }}",
+            "url": "shopify://collections",
+            "open_link": true
+          }
+        },
+        "popular_product_Xwjqcf": {
+          "type": "popular_product",
+          "settings": {
+            "title": "Productos destacados",
+            "collection": "{{ collection }}",
+            "items_to_show": 3
+          }
+        }
+      },
+      "block_order": [
+        "categories_LYDr6p",
+        "filter_giBtHK",
+        "image_banner_UUJxtT",
+        "popular_product_Xwjqcf"
+      ],
+      "settings": {
+        "section_width": "fluid_container",
+        "enable_filtering": true,
+        "show_filter_counts": true,
+        "default_filter": "first_open",
+        "filter_layout": "vertical",
+        "vertical_posion": "left",
+        "number_products_per_page": true,
+        "sorting": true,
+        "grid_list": true,
+        "items_to_show": 16,
+        "items_per_row": 4,
+        "column_gap": 30,
+        "pagination": "default",
+        "button_show_more": "Ver más",
+        "promotion_link": "",
+        "promotion_postion": 1,
+        "items_per_row_mobile": "2",
+        "padding_top": 0,
+        "padding_bottom": 50,
+        "variant_cards": true,
+        "variant_cards_heading": "Elige tu referencia",
+        "variant_cards_sold_out": "show"
+      }
+    },
+    "descripcion": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom_liquid.name",
+      "settings": {
+        "section_width": "container",
+        "color_scheme": "default",
+        "custom_liquid": "{% render 'diy-collection-description' %}",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "main",
+    "descripcion"
+  ]
+}
