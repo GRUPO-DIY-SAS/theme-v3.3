@@ -256,7 +256,7 @@
       "name": "t:sections.custom_liquid.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "custom_liquid": "{% render 'diy-collection-description' %}",
         "padding_top": 0,
         "padding_bottom": 0,

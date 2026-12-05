@@ -248,7 +248,7 @@
       "name": "Collection tabs spotlight",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "display_mode": "quick_collections",
         "heading": "Vapers en Colombia: somos la tienda #1 de vapeo",
         "description": "<p>Calidad y Servicio insuperable</p>",
@@ -567,7 +567,7 @@
       "name": "t:sections.products-carousel.name",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "Estrenos y lanzamientos en nuestra tienda de vapeo",
         "description": "<em>Mantente siempre al día con lo último en el mundo del vapeo. Descubre nuestras novedades y sé el primero en probar lo mejor de nuestra tienda.</em>",
         "show_view_all_button": true,
@@ -604,7 +604,7 @@
       "name": "t:sections.products-carousel.name",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "Los mejores vapes desechables en DIY",
         "description": "<em>En DIY Vape Shop reunimos los vapes desechables más populares y confiables del mercado. Variedad de marcas, sabores y presentaciones para que siempre tengas uno listo cuando lo necesites.</em>",
         "show_view_all_button": true,
@@ -640,7 +640,7 @@
       "name": "t:sections.products-carousel.name",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "Equipos recargables: los preferidos por nuestros clientes",
         "description": "<em>Para quienes buscan una experiencia de vapeo personalizada, nuestros vapes recargables ofrecen potencia, diseño y libertad para elegir sabores y niveles de nicotina</em>",
         "show_view_all_button": false,
@@ -697,7 +697,7 @@
       "name": "t:sections.collection-tab.name",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "La mejor selección de líquidos y sales premium para vapear",
         "description": "<p>En DIY Vape Shop reunimos las mejores marcas de líquidos y sales premium. Variedad de presentaciones y sabores para que siempre tengas algo nuevo por probar.</p>",
         "show_view_all_button": true,
@@ -751,7 +751,7 @@
       "name": "t:sections.collection-tab.name",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "Los mejores Vaporizadores de Cannabis y Concentrados están aquí.",
         "description": "<p><em>Compra tu vaporizador herbal con los mejores en Colombia. Las mejores marcas del mercado en un solo lugar. </em></p>",
         "show_view_all_button": true,
@@ -825,7 +825,7 @@
       "name": "t:sections.rich_text.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "content_alignment": "center",
         "content_max_width": 100,
         "enable_expand_content": false,
@@ -842,7 +842,7 @@
           "type": "_group-media-content",
           "name": "t:blocks.names.media_with_text",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "25%",
             "media_type": "image",
             "image": "shopify://shop_images/3-67813891cdbcb.webp",
@@ -907,7 +907,7 @@
           "type": "_group-media-content",
           "name": "t:blocks.names.media_with_text",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "25%",
             "media_type": "image",
             "image": "shopify://shop_images/2-67813891ce266.webp",
@@ -972,7 +972,7 @@
           "type": "_group-media-content",
           "name": "t:blocks.names.media_with_text",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "25%",
             "media_type": "image",
             "image": "shopify://shop_images/4-6781389287839.webp",
@@ -1037,7 +1037,7 @@
           "type": "_group-media-content",
           "name": "t:blocks.names.media_with_text",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "25%",
             "media_type": "image",
             "image": "shopify://shop_images/5-678138928ec68.webp",
@@ -1109,7 +1109,7 @@
       "name": "t:sections.multi_content.name",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "",
         "description": "",
         "show_view_all_button": false,
@@ -1166,7 +1166,7 @@
       "name": "t:sections.icon_box.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "type": "default",
         "column_gap": 30,
         "icon_position": "top",

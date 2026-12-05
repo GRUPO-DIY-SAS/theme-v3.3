@@ -400,7 +400,7 @@
       "name": "Collection tabs spotlight",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "display_mode": "product_tabs",
         "eyebrow": "",
         "heading": "Todo en vapeo: desechables, equipos, líquidos y accesorios en un solo lugar",
@@ -580,7 +580,7 @@
       "name": "Collection tabs spotlight",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "display_mode": "product_tabs",
         "eyebrow": "",
         "heading": "",
@@ -744,7 +744,7 @@
       "name": "Collection tabs spotlight",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "display_mode": "product_tabs",
         "eyebrow": "",
         "heading": "",

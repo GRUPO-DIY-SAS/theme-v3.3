@@ -32,7 +32,7 @@
       ],
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "alignment": "center",
         "overlay_opacity": 0,
         "height": "adapt",
@@ -198,7 +198,7 @@
       "name": "t:sections.blog-post.presets.name",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "Todo sobre el Vapeo en Colombia: Guía Completa, Regulación y Recomendaciones.",
         "description": "<p>Aprende todo sobre el vapeo en Colombia: desde cómo elegir tu primer dispositivo hasta qué líquidos usar según tu estilo. Guía práctica para tomar la mejor decisión.</p>",
         "show_view_all": false,

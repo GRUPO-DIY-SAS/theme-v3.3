@@ -28,7 +28,7 @@
       ],
       "settings": {
         "section_width": "stretch_width",
-        "color_scheme": "",
+        "color_scheme": "default",
         "alignment": "center",
         "overlay_opacity": 0,
         "height": "adapt",
@@ -192,7 +192,7 @@
       "name": "t:sections.help-center.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "padding_top": 0,
         "padding_bottom": 0
       }

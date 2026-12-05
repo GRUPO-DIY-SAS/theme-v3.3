@@ -170,7 +170,7 @@
         "slide_height": "adapt",
         "desktop_height": 800,
         "mobile_height": 360,
-        "color_scheme": "",
+        "color_scheme": "default",
         "slide_effect": "slide",
         "fade_image_effect": "none",
         "reveal_slideshow": false,
@@ -323,7 +323,7 @@
       "name": "t:sections.custom_liquid.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "custom_liquid": "{% render 'diy-collection-description' %}",
         "padding_top": 0,
         "padding_bottom": 0,

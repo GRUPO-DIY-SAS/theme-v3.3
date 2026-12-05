@@ -28,7 +28,7 @@
       ],
       "settings": {
         "section_width": "stretch_width",
-        "color_scheme": "",
+        "color_scheme": "default",
         "alignment": "center",
         "overlay_opacity": 0,
         "height": "adapt",
@@ -42,7 +42,7 @@
         "group_media_content_McBRLQ": {
           "type": "_group-media-content",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "50%",
             "media_type": "image",
             "image": "shopify:\/\/shop_images\/DIY_Vape_85_Interior.webp",
@@ -105,7 +105,7 @@
         "group_media_content_TRNAYb": {
           "type": "_group-media-content",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "50%",
             "media_type": "image",
             "image": "shopify:\/\/shop_images\/DIY_Vape_140_Interior.webp",
@@ -173,7 +173,7 @@
       "name": "t:sections.multi_content.name",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "",
         "description": "",
         "show_view_all_button": false,
@@ -197,7 +197,7 @@
         "group_media_content_4a7ByK": {
           "type": "_group-media-content",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "50%",
             "media_type": "image",
             "image": "shopify:\/\/shop_images\/DIY_Vape_Salitre_Interior.webp",
@@ -260,7 +260,7 @@
         "group_media_content_YY7i8x": {
           "type": "_group-media-content",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "50%",
             "media_type": "image",
             "image": "shopify:\/\/shop_images\/DIY_Vape_Colina_Interior.webp",
@@ -328,7 +328,7 @@
       "name": "t:sections.multi_content.name",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "",
         "description": "",
         "show_view_all_button": false,
@@ -386,7 +386,7 @@
       ],
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "content_alignment": "center",
         "content_max_width": 100,
         "enable_expand_content": false,
@@ -407,7 +407,7 @@
       ],
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "html_custom": "<div class=\"map-grid\">\n  <div class=\"map-item\">\n    <h3>DIY Vape Shop 85<\/h3>\n    <iframe src=\"https:\/\/www.google.com\/maps\/embed?pb=!1m18!1m12!1m3!1d31811.839618531667!2d-74.09237244092294!3d4.686336647209894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9af4b1912557%3A0xe9049930242f8a4c!2sDIY%20Vape%20Shop%2085!5e0!3m2!1ses!2sco!4v1743197769744!5m2!1ses!2sco\" loading=\"lazy\" allowfullscreen=\"\" referrerpolicy=\"no-referrer-when-downgrade\"><\/iframe>\n  <\/div>\n\n  <div class=\"map-item\">\n    <h3>DIY Vape Shop 140<\/h3>\n    <iframe src=\"https:\/\/www.google.com\/maps\/embed?pb=!1m18!1m12!1m3!1d3976.30329140253!2d-74.0335975876332!3d4.7172862414899965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f85b064310e4d%3A0x37f8f2521d6275b3!2sDIY%20Vape%20Shop%20140!5e0!3m2!1ses!2sco!4v1743449244304!5m2!1ses!2sco\" loading=\"lazy\" allowfullscreen=\"\" referrerpolicy=\"no-referrer-when-downgrade\"><\/iframe>\n  <\/div>\n\n  <div class=\"map-item\">\n    <h3>DIY Vape Shop Colina<\/h3>\n    <iframe src=\"https:\/\/www.google.com\/maps\/embed?pb=!1m18!1m12!1m3!1d3976.2506508801894!2d-74.06320528763321!3d4.726469341410052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f8508719bd34b%3A0x77f6ce0a91cac3cd!2sDIY%20Vape%20Shop%20Colina!5e0!3m2!1ses!2sco!4v1743449383835!5m2!1ses!2sco\" loading=\"lazy\" allowfullscreen=\"\" referrerpolicy=\"no-referrer-when-downgrade\"><\/iframe>\n  <\/div>\n\n  <div class=\"map-item\">\n    <h3>DIY Vape Shop Salitre<\/h3>\n    <iframe src=\"https:\/\/www.google.com\/maps\/embed?pb=!1m18!1m12!1m3!1d3976.6553891450612!2d-74.11502298763313!3d4.655398342025332!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f85cde01babd7%3A0x1e3ac9490bb5ab86!2sDIY%20Vape%20Shop%20Salitre!5e0!3m2!1ses!2sco!4v1743449332133!5m2!1ses!2sco\" loading=\"lazy\" allowfullscreen=\"\" referrerpolicy=\"no-referrer-when-downgrade\"><\/iframe>\n  <\/div>\n<\/div>",
         "padding_top": 0,
         "padding_bottom": 30,
@@ -419,7 +419,7 @@
       "name": "t:sections.html_custom.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "html_custom": "<script type=\"application\/ld+json\">\n[\n  {\n    \"@context\": \"https:\/\/schema.org\",\n    \"@type\": \"LocalBusiness\",\n    \"@id\": \"https:\/\/diyvape.co#diy85\",\n    \"name\": \"DIY Vape Shop 85\",\n    \"description\": \"Tienda de vapeo en Bogotá. Vapeadores, líquidos, sales de nicotina y accesorios con asesoría personalizada.\",\n    \"image\": \"https:\/\/cdn.shopify.com\/s\/files\/1\/0166\/9493\/5652\/files\/3-67813891cdbcb.webp\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"streetAddress\": \"CRA. 14 # 85-86\",\n      \"addressLocality\": \"Bogotá\",\n      \"addressRegion\": \"Cundinamarca\",\n      \"addressCountry\": \"CO\"\n    },\n    \"geo\": {\n      \"@type\": \"GeoCoordinates\",\n      \"latitude\": 4.6691,\n      \"longitude\": -74.0572\n    },\n    \"url\": \"https:\/\/diyvape.co\/pages\/nuestras-tiendas\",\n    \"telephone\": \"+573206682351\",\n    \"priceRange\": \"$$\",\n    \"openingHoursSpecification\": [\n      {\n        \"@type\": \"OpeningHoursSpecification\",\n        \"dayOfWeek\": [\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\"],\n        \"opens\": \"10:00\",\n        \"closes\": \"19:30\"\n      }\n    ],\n    \"parentOrganization\": {\n      \"@id\": \"https:\/\/diyvape.co#store\"\n    }\n  },\n  {\n    \"@context\": \"https:\/\/schema.org\",\n    \"@type\": \"LocalBusiness\",\n    \"@id\": \"https:\/\/diyvape.co#diy140\",\n    \"name\": \"DIY Vape Shop 140\",\n    \"description\": \"Tienda de vapeo en el norte de Bogotá. Equipos recargables, desechables, líquidos premium y accesorios.\",\n    \"image\": \"https:\/\/cdn.shopify.com\/s\/files\/1\/0166\/9493\/5652\/files\/2-67813891ce266.webp\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"streetAddress\": \"Cll. 140 # 7C-10 LC11\",\n      \"addressLocality\": \"Bogotá\",\n      \"addressRegion\": \"Cundinamarca\",\n      \"addressCountry\": \"CO\"\n    },\n    \"url\": \"https:\/\/diyvape.co\/pages\/nuestras-tiendas\",\n    \"telephone\": \"+573206682351\",\n    \"priceRange\": \"$$\",\n    \"openingHoursSpecification\": [\n      {\n        \"@type\": \"OpeningHoursSpecification\",\n        \"dayOfWeek\": [\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\"],\n        \"opens\": \"10:00\",\n        \"closes\": \"19:30\"\n      }\n    ],\n    \"parentOrganization\": {\n      \"@id\": \"https:\/\/diyvape.co#store\"\n    }\n  },\n  {\n    \"@context\": \"https:\/\/schema.org\",\n    \"@type\": \"LocalBusiness\",\n    \"@id\": \"https:\/\/diyvape.co#diysalitre\",\n    \"name\": \"DIY Vape Shop Salitre\",\n    \"description\": \"Tienda de vapeo en zona de Salitre, Bogotá. Todo en vapeo: desechables, kits de inicio, líquidos y más.\",\n    \"image\": \"https:\/\/cdn.shopify.com\/s\/files\/1\/0166\/9493\/5652\/files\/4-6781389287839.webp\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"streetAddress\": \"AC. 24 #69A-15\",\n      \"addressLocality\": \"Bogotá\",\n      \"addressRegion\": \"Cundinamarca\",\n      \"addressCountry\": \"CO\"\n    },\n    \"url\": \"https:\/\/diyvape.co\/pages\/nuestras-tiendas\",\n    \"telephone\": \"+573206682351\",\n    \"priceRange\": \"$$\",\n    \"openingHoursSpecification\": [\n      {\n        \"@type\": \"OpeningHoursSpecification\",\n        \"dayOfWeek\": [\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\"],\n        \"opens\": \"10:00\",\n        \"closes\": \"19:30\"\n      }\n    ],\n    \"parentOrganization\": {\n      \"@id\": \"https:\/\/diyvape.co#store\"\n    }\n  },\n  {\n    \"@context\": \"https:\/\/schema.org\",\n    \"@type\": \"LocalBusiness\",\n    \"@id\": \"https:\/\/diyvape.co#diycolina\",\n    \"name\": \"DIY Vape Shop Colina\",\n    \"description\": \"Tienda de vapeo en Colina Campestre, Bogotá. Vapes desechables, recargables, líquidos y asesoría experta.\",\n    \"image\": \"https:\/\/cdn.shopify.com\/s\/files\/1\/0166\/9493\/5652\/files\/5-678138928ec68.webp\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"streetAddress\": \"Cll 138 # 55-49\",\n      \"addressLocality\": \"Bogotá\",\n      \"addressRegion\": \"Cundinamarca\",\n      \"addressCountry\": \"CO\"\n    },\n    \"url\": \"https:\/\/diyvape.co\/pages\/nuestras-tiendas\",\n    \"telephone\": \"+573206682351\",\n    \"priceRange\": \"$$\",\n    \"openingHoursSpecification\": [\n      {\n        \"@type\": \"OpeningHoursSpecification\",\n        \"dayOfWeek\": [\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\"],\n        \"opens\": \"10:00\",\n        \"closes\": \"19:30\"\n      }\n    ],\n    \"parentOrganization\": {\n      \"@id\": \"https:\/\/diyvape.co#store\"\n    }\n  }\n]\n<\/script>",
         "padding_top": 0,
         "padding_bottom": 0,
@@ -431,7 +431,7 @@
       "name": "t:sections.html_custom.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "html_custom": "<div style=\"margin-top: 40px; padding: 20px; background: #f9f9f9; border-radius: 8px;\">\n  <h2>Explora nuestros productos más vendidos<\/h2>\n  <p>En todas nuestras sedes encontrarás asesoría experta para elegir el producto ideal:<\/p>\n  <ul>\n    <li>\n<a href=\"\/collections\/pods-desechables\"><strong>Vapes Desechables<\/strong><\/a> — Los más vendidos en todas nuestras sedes<\/li>\n    <li>\n<a href=\"\/collections\/equipos\"><strong>Equipos Recargables<\/strong><\/a> — Kits completos con asesoría en tienda<\/li>\n    <li>\n<a href=\"\/collections\/salt-nic-ejuice\"><strong>Sales de Nicotina<\/strong><\/a> — Variedad premium disponible en cada sede<\/li>\n    <li>\n<a href=\"\/collections\/e-liquid\"><strong>Líquidos Base Libre<\/strong><\/a> — Prueba sabores directamente en nuestras tiendas<\/li>\n    <li>\n<a href=\"\/collections\/vaporizadores-herbales\"><strong>Vaporizadores Herbales<\/strong><\/a> — Demostración en vivo en tienda<\/li>\n  <\/ul>\n  <p><em>Advertencia: Los productos contienen nicotina, una sustancia adictiva. Venta exclusiva para mayores de 18 años.<\/em><\/p>\n<\/div>",
         "padding_top": 0,
         "padding_bottom": 0,

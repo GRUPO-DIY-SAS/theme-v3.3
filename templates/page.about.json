@@ -22,7 +22,7 @@
       ],
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "alignment": "left",
         "overlay_opacity": 0,
         "height": "adapt",
@@ -75,7 +75,7 @@
       "name": "t:sections.rich_text.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "content_alignment": "center",
         "content_max_width": 100,
         "enable_expand_content": false,
@@ -91,7 +91,7 @@
         "group_media_content_ptTxad": {
           "type": "_group-media-content",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "100%",
             "media_type": "image",
             "image": "shopify:\/\/shop_images\/about-us-banner.jpg",
@@ -116,7 +116,7 @@
       "name": "t:sections.multi_content.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "",
         "description": "",
         "header_size": "medium",
@@ -275,7 +275,7 @@
       "name": "t:sections.counter.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "",
         "description": "",
         "header_size": "medium",
@@ -343,7 +343,7 @@
       "name": "t:sections.rich_text.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "content_alignment": "center",
         "content_max_width": 70,
         "enable_expand_content": false,
@@ -359,7 +359,7 @@
         "group_media_content_JVbLBC": {
           "type": "_group-media-content",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "33.3333%",
             "media_type": "image",
             "image": "shopify:\/\/shop_images\/about_banner_1.jpg",
@@ -407,7 +407,7 @@
         "group_media_content_3Knn4t": {
           "type": "_group-media-content",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "33.3333%",
             "media_type": "image",
             "image": "shopify:\/\/shop_images\/about_banner_2.jpg",
@@ -455,7 +455,7 @@
         "group_media_content_pWH36h": {
           "type": "_group-media-content",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "33.3333%",
             "media_type": "image",
             "image": "shopify:\/\/shop_images\/about_banner_3.jpg",
@@ -509,7 +509,7 @@
       "name": "t:sections.multi_content.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "",
         "description": "",
         "header_size": "medium",
@@ -595,7 +595,7 @@
         "group_media_content_rybexq": {
           "type": "_group-media-content",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "50%",
             "media_type": "image",
             "image": "shopify:\/\/shop_images\/about_banner_4.jpg",
@@ -617,7 +617,7 @@
           "type": "_group-text",
           "name": "t:blocks.names.text",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "50%",
             "content_alignment": "center",
             "vertical_align": "start",
@@ -688,7 +688,7 @@
       "name": "t:sections.multi_content.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "",
         "description": "",
         "header_size": "medium",
@@ -710,7 +710,7 @@
           "type": "_group-text",
           "name": "t:blocks.names.text",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "50%",
             "content_alignment": "center",
             "vertical_align": "start",
@@ -776,7 +776,7 @@
         "group_media_content_A9mxaX": {
           "type": "_group-media-content",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "50%",
             "media_type": "image",
             "image": "shopify:\/\/shop_images\/about_banner_5.jpg",
@@ -802,7 +802,7 @@
       "name": "t:sections.multi_content.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "",
         "description": "",
         "header_size": "medium",
@@ -833,7 +833,7 @@
         "group_media_content_W3k6Fq": {
           "type": "_group-media-content",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "33.3333%",
             "media_type": "image",
             "image": "shopify:\/\/shop_images\/about_banner_6.jpg",
@@ -881,7 +881,7 @@
         "group_media_content_nhyaCi": {
           "type": "_group-media-content",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "33.3333%",
             "media_type": "image",
             "image": "shopify:\/\/shop_images\/about_banner_7.jpg",
@@ -929,7 +929,7 @@
         "group_media_content_63MXWi": {
           "type": "_group-media-content",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "default",
             "content_width": "33.3333%",
             "media_type": "image",
             "image": "shopify:\/\/shop_images\/about_banner_8.jpg",
@@ -983,7 +983,7 @@
       "name": "t:sections.multi_content.name",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "",
         "description": "",
         "header_size": "medium",

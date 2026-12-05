@@ -37,7 +37,7 @@
       ],
       "settings": {
         "section_width": "stretch_width",
-        "color_scheme": "",
+        "color_scheme": "default",
         "alignment": "center",
         "overlay_opacity": 0,
         "height": "adapt",

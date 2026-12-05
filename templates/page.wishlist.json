@@ -28,7 +28,7 @@
       ],
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "alignment": "center",
         "overlay_opacity": 0,
         "height": "adapt",
@@ -57,7 +57,7 @@
       "type": "products-recently-viewed",
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "Vistos Recientemente",
         "description": "Explora tus productos vistos recientemente, donde la calidad y el estilo se fusionan para una experiencia única.",
         "header_size": "medium",

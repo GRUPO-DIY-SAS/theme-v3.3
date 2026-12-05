@@ -149,7 +149,7 @@
       ],
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "Last Chance<br> 50–75% Off. Snooze—You Lose",
         "description": "",
         "show_view_all_button": false,
@@ -288,7 +288,7 @@
       ],
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "content_alignment": "center",
         "content_max_width": 77,
         "enable_expand_content": true,
@@ -337,7 +337,7 @@
       ],
       "settings": {
         "section_width": "fluid_container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "type": "default",
         "column_gap": 30,
         "icon_position": "top",

@@ -4,7 +4,7 @@
       "type": "breadcrumb",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "next_prev": false
       }
     },
@@ -248,7 +248,7 @@
       "type": "related-products",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "People Also Bought",
         "description": "Here’s some of our most similar products people are buying. Click to discover trending style.",
         "header_size": "medium",
@@ -275,7 +275,7 @@
       "type": "products-recently-viewed",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "Recently Viewed",
         "description": "Explore your recently viewed items, blending quality and style for a refined living experience.",
         "header_size": "medium",

@@ -13,7 +13,7 @@
       "type": "breadcrumb",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "next_prev": true
       }
     },
@@ -241,7 +241,7 @@
       ],
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "enable_sticky_content_on_desktop": true,
         "enable_skeleton_loading": false,
         "desktop_media_width": 50,
@@ -262,7 +262,7 @@
       "type": "product-set",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "Combination Styles",
         "description": "",
         "header_size": "medium",
@@ -382,7 +382,7 @@
       "type": "related-products",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "Tambien podría gustarte",
         "description": "<em>Descubre los productos más populares y similares que todos están comprando. ¡Haz clic y encuentra tu estilo trending!</em>",
         "header_size": "medium",
@@ -409,7 +409,7 @@
       "type": "products-recently-viewed",
       "settings": {
         "section_width": "container",
-        "color_scheme": "",
+        "color_scheme": "default",
         "heading": "Vistos Recientemente",
         "description": "<em>Explora tus productos vistos recientemente, donde la calidad y el estilo se fusionan para una experiencia única.</em>",
         "header_size": "medium",
