@@ -78,6 +78,28 @@
             "image_fit": "cover"
           }
         },
+        "quick_collection_XFdCzy": {
+          "type": "quick_collection",
+          "settings": {
+            "collection": "iqos",
+            "custom_image": "{{ block.settings.collection.metafields.custom.collection_image_icon.value }}",
+            "title": "IQOS - Terea",
+            "eyebrow": "",
+            "subtitle": "",
+            "description": "",
+            "text_alignment": "center",
+            "text_surface": "glass",
+            "custom_link": "{{ block.settings.collection.url }}",
+            "button_label": "",
+            "button_link": "",
+            "button_label_2": "",
+            "button_link_2": "",
+            "image_ratio": "inherit",
+            "image_height": 360,
+            "mobile_image_height": 260,
+            "image_fit": "cover"
+          }
+        },
         "quick_collection_tThbBN": {
           "type": "quick_collection",
           "settings": {
@@ -209,41 +231,19 @@
             "mobile_image_height": 260,
             "image_fit": "cover"
           }
-        },
-        "quick_collection_XFdCzy": {
-          "type": "quick_collection",
-          "settings": {
-            "collection": "iqos",
-            "custom_image": "{{ block.settings.collection.metafields.custom.collection_image_icon.value }}",
-            "title": "Iqos Terea",
-            "eyebrow": "",
-            "subtitle": "",
-            "description": "",
-            "text_alignment": "center",
-            "text_surface": "glass",
-            "custom_link": "{{ block.settings.collection.url }}",
-            "button_label": "",
-            "button_link": "",
-            "button_label_2": "",
-            "button_link_2": "",
-            "image_ratio": "inherit",
-            "image_height": 360,
-            "mobile_image_height": 260,
-            "image_fit": "cover"
-          }
         }
       },
       "block_order": [
         "quick_collection_8gThjB",
         "quick_collection_z8Upgh",
         "quick_collection_z4jjkt",
+        "quick_collection_XFdCzy",
         "quick_collection_tThbBN",
         "quick_collection_MkF7ca",
         "quick_collection_FR4xfV",
         "quick_collection_e4QQNd",
         "quick_collection_gWwkzQ",
-        "quick_collection_qkntJd",
-        "quick_collection_XFdCzy"
+        "quick_collection_qkntJd"
       ],
       "name": "Collection tabs spotlight",
       "settings": {
