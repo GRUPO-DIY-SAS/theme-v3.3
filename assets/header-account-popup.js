@@ -565,7 +565,8 @@
     if (root.classList.contains('open-modal-offer-popup')) return true;
     if (root.classList.contains('open-search')) return true;
     if (root.classList.contains('open-minicart')) return true;
-    if (root.classList.contains('nav-open')) return true;
+    // NOTE: the mobile menu keeps its own lock through `.open-drawer`, so a login dialog
+    // closed over the open menu must still release `open-popup`, or the page stays locked.
     if (root.classList.contains('open-sidebar')) return true;
     if (root.classList.contains('open-byl')) return true;
     if (hasVisibleSystemTingleModal()) return true;
