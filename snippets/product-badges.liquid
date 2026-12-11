@@ -17,94 +17,44 @@
     assign sale_badge_type = theme_st.sale_badge_type
     if card_product.has_only_default_variant == false
       if type != 'price_badges'
-        if card_product.options_with_values[0].name == option_name
-          if card_product.options_with_values.size < 2
-            for variant in card_product.variants limit: 1
-              assign product_qty = product_qty | plus: variant.inventory_quantity
-              assign product_avail = variant.available
-              assign product_management = variant.inventory_management
-              assign compare_at_price = variant.compare_at_price
-              assign price = variant.price
-            endfor
-            if product_management != null
-              if product_qty < 1
-                if product_avail == true
-                  assign pre_order = true
-                  assign sold_out = false
-                else
-                  assign pre_order = false
-                  assign sold_out = true
-                endif
-              else
-                assign pre_order = false
-                assign sold_out = false
-              endif
-            else
-              assign pre_order = false
-              assign sold_out = false
-            endif
-          else
-            assign prod = card_product.variants | where: 'option1', card_product.options_with_values[0].values[0]
-            assign product_management = 'shopify'
-            for p in prod
-              assign product_qty = product_qty | plus: p.inventory_quantity
-              if p.available
-                assign product_avail = true
-              endif
-              if p.inventory_management == null
-                assign product_management = 'null'
-              endif
-              assign compare_at_price = prod[0].compare_at_price
-              assign price = prod[0].price
-              if product_management != 'null'
-                if product_qty < 1
-                  if product_avail == true
-                    assign pre_order = true
-                    assign sold_out = false
-                  else
-                    assign pre_order = false
-                    assign sold_out = true
-                  endif
-                else
-                  assign pre_order = false
-                  assign sold_out = false
-                endif
-              else
-                assign pre_order = false
-                assign sold_out = false
-              endif
-            endfor
-          endif
+        # Price and sale badge follow the first colour's variant, as before; availability looks at every
+        # variant, so a product whose first colour is out of stock is not labelled sold out.
+        if card_product.options_with_values[0].name == option_name and card_product.options_with_values.size > 1
+          assign prod = card_product.variants | where: 'option1', card_product.options_with_values[0].values[0]
+          assign compare_at_price = prod[0].compare_at_price
+          assign price = prod[0].price
         else
-          assign product_management = 'shopify'
-          for variant in card_product.variants
-            assign product_qty = product_qty | plus: variant.inventory_quantity
-            if variant.available == true
-              assign product_avail = true
-            endif
-            if variant.inventory_management == null
-              assign product_management = 'null'
-            endif
-          endfor
           assign compare_at_price = card_product.variants[0].compare_at_price
           assign price = card_product.variants[0].price
-          if product_management != 'null'
-            if product_qty < 1
-              if product_avail == true
-                assign pre_order = true
-                assign sold_out = false
-              else
-                assign pre_order = false
-                assign sold_out = true
-              endif
+        endif
+        assign product_management = 'shopify'
+        for variant in card_product.variants
+          if variant.inventory_quantity > 0
+            assign product_qty = product_qty | plus: variant.inventory_quantity
+          endif
+          if variant.available == true
+            assign product_avail = true
+          endif
+          if variant.inventory_management == null
+            assign product_management = 'null'
+          endif
+        endfor
+        if product_management != 'null'
+          if product_qty < 1
+            if product_avail == true
+              assign pre_order = true
+              assign sold_out = false
             else
               assign pre_order = false
-              assign sold_out = false
+              assign sold_out = true
             endif
           else
             assign pre_order = false
             assign sold_out = false
           endif
+        else
+          assign pre_order = false
+          assign sold_out = false
         endif
       else
         assign product_qty = product_qty | plus: card_product.selected_or_first_available_variant.inventory_quantity
