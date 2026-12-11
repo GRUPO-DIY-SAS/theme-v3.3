@@ -565,7 +565,8 @@
     if (root.classList.contains('open-modal-offer-popup')) return true;
     if (root.classList.contains('open-search')) return true;
     if (root.classList.contains('open-minicart')) return true;
-    if (root.classList.contains('nav-open')) return true;
+    // NOTE: the mobile menu keeps its own lock through `.open-drawer`, so a login dialog
+    // closed over the open menu must still release `open-popup`, or the page stays locked.
     if (root.classList.contains('open-sidebar')) return true;
     if (root.classList.contains('open-byl')) return true;
     if (hasVisibleSystemTingleModal()) return true;
@@ -1027,7 +1028,12 @@
     const dialog = getAccountDialog(account);
     const openTrigger = target.closest('.account-button');
     if (openTrigger && dialog instanceof HTMLDialogElement && !dialog.hasAttribute('open')) {
-      closeSystemCanvasBeforeOpenAccount();
+      // NOTE: <shopify-account> closes its own dialog as soon as its host stops being visible
+      // (Shopify's VisibilityMonitor). The mobile-menu host lives inside the drawer, so closing
+      // the drawer here would close the login dialog ~150 ms after it opens.
+      if (!account.closest('.header-account-popup--mobile-menu')) {
+        closeSystemCanvasBeforeOpenAccount();
+      }
       ensureSystemPopupLock();
       armInitialAccountFieldFocusGuard(account);
       return;
