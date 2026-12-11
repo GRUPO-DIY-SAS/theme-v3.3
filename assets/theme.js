@@ -522,7 +522,7 @@ class MultiContent extends SlideSection {
         }
         width = newWidth;
       });
-      if (width <= 576) {
+      if (width <= 767) {
         this.actionOnMobile();
       } else {
         this.actionOutMobile();
