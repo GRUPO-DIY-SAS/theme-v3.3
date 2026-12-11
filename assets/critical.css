@@ -4245,6 +4245,17 @@ nav.mobile {
   }
 }
 
+/* Narrow blocks (20-25 %) go two per row on tablets instead of one full-width card each. */
+@media (min-width: 768px) and (max-width: 1024.944px) {
+  multi-content:not(.swiper):has(> .col-tablet-half) {
+    flex-direction: row;
+  }
+
+  multi-content .section__block.col-tablet-half {
+    --col-width: 50% !important;
+  }
+}
+
 /* idea product */
 .idea-product-list {
   --color-text: #444444;

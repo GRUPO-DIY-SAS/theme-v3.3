@@ -1027,7 +1027,12 @@
     const dialog = getAccountDialog(account);
     const openTrigger = target.closest('.account-button');
     if (openTrigger && dialog instanceof HTMLDialogElement && !dialog.hasAttribute('open')) {
-      closeSystemCanvasBeforeOpenAccount();
+      // NOTE: <shopify-account> closes its own dialog as soon as its host stops being visible
+      // (Shopify's VisibilityMonitor). The mobile-menu host lives inside the drawer, so closing
+      // the drawer here would close the login dialog ~150 ms after it opens.
+      if (!account.closest('.header-account-popup--mobile-menu')) {
+        closeSystemCanvasBeforeOpenAccount();
+      }
       ensureSystemPopupLock();
       armInitialAccountFieldFocusGuard(account);
       return;
