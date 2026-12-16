@@ -52,6 +52,12 @@
           </button>
         </div>
       {%- endif -%}
+      {%- comment -%}
+        Everything under the header lives in one container so that, on phones and short screens,
+        the whole cart scrolls together (assets/minicart.css). On tall screens it stays a plain
+        column and only the product list scrolls.
+      {%- endcomment -%}
+      <div class="minicart__scroll flex-1 flex flex-column overflow-hidden">
       {% render 'cart-free-shipping-progress', action_after_add_cart: action_after_add_cart %}
       {%- if cart_duration_show and cart.items.size > 0 -%}
         <div class="cart-countdown-time px-30 heading-style color-default">
@@ -237,6 +243,7 @@
                 </div>
               {%- endif -%}
             {% endif %}
+            {% render 'minicart-notice' %}
           {% endif %}
         </div>
         {% if cart.items.size > 0 %}
@@ -327,6 +334,7 @@
             </div>
           </div>
         {% endif %}
+      </div>
       </div>
     </div>
   </cart-notification>
