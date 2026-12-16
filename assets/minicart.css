@@ -312,7 +312,7 @@ html:has(.header__minicart.show_popup).open-minicart .tingle-enabled {
   transform: translateY(0);
   pointer-events: auto;
 }
-.minicart__header + .cart-countdown-time countdown-timer {
+.minicart__header + .minicart__scroll > .cart-countdown-time:first-child countdown-timer {
   border-top: 1px solid var(--color-border);
 }
 :is(.cart-countdown-time, .page-cart) .countdown-inner {
@@ -468,12 +468,14 @@ minicart-wishlist-action.loading .minicart__wishlist-btn {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Cart drawer compression: phones and short screens
-   The drawer pins header, shipping strip, add-ons and footer, and
-   the product list gets what is left. A folded passport-style
-   foldable is about 580 px tall, so everything pinned is kept
-   tight. The height query covers unfolded foldables and short
-   laptop windows, which are wide but not tall.
+   Cart drawer on phones and short screens
+   Only the header stays in place. Shipping strip, products,
+   add-ons and totals scroll together, so nothing pinned takes
+   height away from the products (a folded passport-style foldable
+   is about 580 px tall). While everything fits, the totals still
+   sit at the bottom of the screen. The height query covers
+   unfolded foldables and short laptop windows, which are wide
+   but not tall.
    ───────────────────────────────────────────────────────────── */
 @media (max-width: 767.98px), (max-height: 700px) {
   .minicart .minicart__header {
@@ -488,6 +490,23 @@ minicart-wishlist-action.loading .minicart__wishlist-btn {
 
   .cart-shipping-widget {
     padding: 8px 20px;
+  }
+
+  .minicart .bls__drawer .minicart__scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* Grows to push the totals to the bottom of a short cart, never shrinks: a long cart scrolls instead. */
+  .minicart .bls__drawer .minicart__scroll > #minicart-form,
+  .minicart .bls__drawer .minicart__scroll > #minicart-form > .overflow-y-scroll {
+    flex: 1 0 auto;
+  }
+  .minicart .bls__drawer .minicart__scroll > #minicart-form > .overflow-y-scroll {
+    overflow: visible;
+  }
+  /* Note and coupon panels are anchored to the end of the cart, which can be taller than the screen. */
+  .minicart .bls__drawer .minicart__scroll .cart__addon-content {
+    max-height: calc(100dvh - 48px);
   }
 
   .minicart #minicart-form {
@@ -606,20 +625,6 @@ minicart-wishlist-action.loading .minicart__wishlist-btn {
     padding: 10px 14px;
     font-size: 14px;
     min-height: 46px;
-  }
-}
-/* Landscape phones: the pinned parts alone are taller than the screen, so the whole drawer scrolls. */
-@media (max-height: 480px) {
-  .minicart .minicart__wrapper.bls__drawer {
-    overflow-y: auto;
-  }
-  /* #minicart-form keeps its own clipping: the closed note and coupon panels sit translated below it. */
-  .minicart .bls__drawer #minicart-form {
-    flex: none;
-  }
-  .minicart .bls__drawer #minicart-form > .overflow-y-scroll {
-    flex: none;
-    overflow: visible;
   }
 }
 .popup_cart.open {
