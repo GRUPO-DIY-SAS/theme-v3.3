@@ -562,8 +562,11 @@ minicart-wishlist-action.loading .minicart__wishlist-btn {
   .minicart .bls__drawer .minicart__scroll .minicart__notice {
     order: 1;
   }
-  /* Note and coupon panels are anchored to the end of the cart, which can be taller than the screen. */
-  .minicart .bls__drawer .minicart__scroll .cart__addon-content {
+  /* Note and coupon panels: closed, they stay parked under the end of the form; open, they join the
+     column and stick to the bottom of the screen, so they show wherever the cart is scrolled. */
+  .minicart .bls__drawer .minicart__scroll .cart__addon-content.is-open {
+    position: sticky;
+    bottom: 0;
     max-height: calc(100dvh - 48px);
   }
 
