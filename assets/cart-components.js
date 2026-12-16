@@ -364,9 +364,6 @@ class CartNotification extends HTMLElement {
     if (!document.getElementById(open).classList.contains("is-open")) {
       document.getElementById(open).classList.add("is-open");
       target.classList.add("open");
-      // On phones the whole cart scrolls and the panel is anchored to its end: bring it into view.
-      const scroller = target.closest(".minicart__scroll");
-      if (scroller) scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" });
       if (open == "shipping") {
         const address_country = document.getElementById("address_country");
         const address_province = document.getElementById("address_province");
