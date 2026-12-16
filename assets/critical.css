@@ -4236,14 +4236,24 @@ nav.mobile {
   }
 }
 
-/* Narrow blocks (20-25 %) go two per row on tablets instead of one full-width card each. */
+/* Narrow blocks (20-25 %) keep their desktop width on tablets instead of one full-width card each. */
 @media (min-width: 768px) and (max-width: 1024.944px) {
-  multi-content:not(.swiper):has(> .col-tablet-half) {
+  multi-content:not(.swiper):has(> .col-tablet-keep) {
     flex-direction: row;
   }
 
-  multi-content .section__block.col-tablet-half {
-    --col-width: 50% !important;
+  multi-content .section__block.col-tablet-keep {
+    --col-width: var(--col-width-tablet) !important;
+  }
+
+  /* Equal-height cards stretched the image of the cards with shorter text out of its square. */
+  multi-content .col-tablet-keep .banner__media img {
+    height: auto;
+  }
+
+  multi-content .col-tablet-keep .sec__content-btn a {
+    padding-inline: 2rem;
+    white-space: nowrap;
   }
 }
 

@@ -22,8 +22,8 @@
   assign content_type = block_st.content_type
 %}
 <div
-  class="{% if section_st.equal_height_adjustment == false %} align-self-{{ section_st.vertical_align }}{% endif %} {% if block_st.collection.products.size > 0 %}background-block {% endif %}section__block {{ theme_st.hover_effect }} {{ w_mobile }} col-md-w-custom {% if block_st.content_width == '20%' or block_st.content_width == '25%' or block_st.content_width == '66.6666%' or block_st.content_width == '75%' or block_st.content_width == '80%' %} col-md-w-custom-50{% endif %}{% if content_width <= 25 %} col-tablet-half{% endif %}"
-  style="--col-width: {{ block_st.content_width }};"
+  class="{% if section_st.equal_height_adjustment == false %} align-self-{{ section_st.vertical_align }}{% endif %} {% if block_st.collection.products.size > 0 %}background-block {% endif %}section__block {{ theme_st.hover_effect }} {{ w_mobile }} col-md-w-custom {% if block_st.content_width == '20%' or block_st.content_width == '25%' or block_st.content_width == '66.6666%' or block_st.content_width == '75%' or block_st.content_width == '80%' %} col-md-w-custom-50{% endif %}{% if content_width <= 25 %} col-tablet-keep{% endif %}"
+  style="--col-width: {{ block_st.content_width }};{% if content_width <= 25 %} --col-width-tablet: {{ block_st.content_width }};{% endif %}"
   {{ block.shopify_attributes }}
 >
   {% liquid
