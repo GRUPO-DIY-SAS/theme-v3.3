@@ -133,7 +133,7 @@
       "edit": "Editar este elemento",
       "subtotal": "Total parcial",
       "viewcart": "Ver carrito",
-      "checkout": "Pagar",
+      "checkout": "Verificar",
       "save": "Ahorrar",
       "cancel": "Cancelar",
       "heading_payment": "Soporte de pago",
@@ -179,7 +179,7 @@
       }
     },
     "page_cart": {
-      "checkout": "Pagar"
+      "checkout": "Verificar"
     },
     "collections": {
       "label": "Recopilación",

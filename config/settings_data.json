@@ -92,8 +92,6 @@
     "free_shipping_pending_text": "Agrega productos para desbloquear envío gratis",
     "free_shipping_remaining_text": "Te faltan {{ amount }} para envío gratis",
     "free_shipping_unlocked_text": "¡Envío gratis desbloqueado!",
-    "minicart_notice_heading": "Venta y entrega exclusivas para mayores de 18 años.",
-    "minicart_notice_text": "<p>Al continuar con el proceso de compra, el usuario <strong>autoriza la verificación de su información</strong> durante el proceso de compra y despacho. Esta verificación constituye un <strong>requisito obligatorio</strong> para la aprobación y entrega del pedido.<br/><br/>Adicionalmente, el usuario reconoce y acepta que <strong>el domiciliario solo entregará el producto a una persona mayor de edad</strong>, previa <strong>exhibición del documento de identidad</strong> al momento de la entrega.</p><p>En caso de que la información suministrada no pueda ser validada, resulte inconsistente o no sea posible acreditar la mayoría de edad en la entrega, <strong>GRUPO DIY S.A.S. podrá cancelar el pedido y abstenerse de realizar el despacho</strong>, sin que ello genere lugar a reclamaciones.</p>",
     "show_duration_on_minicart_cart_page": false,
     "cart_duration": 10,
     "enable_cart_note": true,
