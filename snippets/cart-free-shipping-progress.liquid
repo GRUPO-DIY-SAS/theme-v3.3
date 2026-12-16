@@ -33,6 +33,34 @@
     assign bogota_price = bogota_threshold_subunit | money_with_currency
     assign national_price = national_threshold_subunit | money_with_currency
   endif
+
+  comment
+    The state is rendered here, not only by ProgressBar in theme.js: the drawer opens before
+    theme.js loads, and the strip changes height when every region is unlocked.
+  endcomment
+  assign subtotal = cart.items_subtotal_price
+  assign bogota_progress = 0
+  assign bogota_hint = pending_text
+  if bogota_threshold > 0
+    assign bogota_progress = subtotal | times: 100 | divided_by: bogota_threshold_subunit | at_most: 100
+  endif
+  if bogota_progress >= 100
+    assign bogota_hint = unlocked_text | prepend: '<strong>' | append: '</strong>'
+  elsif subtotal > 0 and bogota_threshold > 0
+    assign bogota_missing = bogota_threshold_subunit | minus: subtotal | money | prepend: '<strong>' | append: '</strong>'
+    assign bogota_hint = remaining_text | replace: '{{ amount }}', bogota_missing
+  endif
+  assign national_progress = 0
+  assign national_hint = pending_text
+  if national_threshold > 0
+    assign national_progress = subtotal | times: 100 | divided_by: national_threshold_subunit | at_most: 100
+  endif
+  if national_progress >= 100
+    assign national_hint = unlocked_text | prepend: '<strong>' | append: '</strong>'
+  elsif subtotal > 0 and national_threshold > 0
+    assign national_missing = national_threshold_subunit | minus: subtotal | money | prepend: '<strong>' | append: '</strong>'
+    assign national_hint = remaining_text | replace: '{{ amount }}', national_missing
+  endif
 -%}
 
 {%- if enabled and max_threshold > 0 -%}
@@ -50,45 +78,51 @@
     aria-live="polite"
     class="cart-shipping-widget block{% if action_after_add_cart == 'open_drawer' %} grey-bg{% endif %} border-bottom{% if action_after_add_cart != 'show_popup' %} border-top{% endif %}"
   >
-    <div class="cart-shipping-widget__panel">
-      <div class="cart-shipping-widget__header">
-        <span class="cart-shipping-widget__icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 6h11v9H3z"></path>
-            <path d="M14 9h4l3 3v3h-7z"></path>
-            <circle cx="7" cy="17" r="2"></circle>
-            <circle cx="18" cy="17" r="2"></circle>
-          </svg>
-        </span>
-        <div>
-          <h3 class="cart-shipping-widget__title">{{ title }}</h3>
-          <p class="cart-shipping-widget__subtitle">Válido de 0 – {{ max_weight }} KG</p>
+    <div class="cart-shipping-widget__header">
+      <span class="cart-shipping-widget__icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h11v9H3z"></path>
+          <path d="M14 9h4l3 3v3h-7z"></path>
+          <circle cx="7" cy="17" r="2"></circle>
+          <circle cx="18" cy="17" r="2"></circle>
+        </svg>
+      </span>
+      <h3 class="cart-shipping-widget__title">{{ title }}</h3>
+      <p class="cart-shipping-widget__subtitle">Válido de 0 – {{ max_weight }} KG</p>
+    </div>
+
+    <div class="cart-shipping-widget__regions">
+      <div class="cart-shipping-widget__region{% if bogota_progress >= 100 %} is-unlocked{% endif %}" data-shipping-region="bogota">
+        <div class="cart-shipping-widget__region-header">
+          <span class="cart-shipping-widget__city">{{ bogota_label }}</span>
+          <span class="cart-shipping-widget__amount">{{ bogota_price }}</span>
         </div>
+        <div class="cart-shipping-widget__track" aria-hidden="true">
+          <span class="cart-shipping-widget__fill" data-shipping-fill="bogota" style="width: {{ bogota_progress }}%;"></span>
+        </div>
+        <p class="cart-shipping-widget__hint" data-shipping-hint="bogota">{{ bogota_hint }}</p>
       </div>
 
-      <div class="cart-shipping-widget__regions">
-        <div class="cart-shipping-widget__region" data-shipping-region="bogota">
-          <div class="cart-shipping-widget__region-header">
-            <span class="cart-shipping-widget__city">{{ bogota_label }}</span>
-            <span class="cart-shipping-widget__amount">{{ bogota_price }}</span>
-          </div>
-          <div class="cart-shipping-widget__track" aria-hidden="true">
-            <span class="cart-shipping-widget__fill" data-shipping-fill="bogota" style="width: 0%;"></span>
-          </div>
-          <p class="cart-shipping-widget__hint" data-shipping-hint="bogota">{{ pending_text }}</p>
+      <div class="cart-shipping-widget__region{% if national_progress >= 100 %} is-unlocked{% endif %}" data-shipping-region="national">
+        <div class="cart-shipping-widget__region-header">
+          <span class="cart-shipping-widget__city">{{ national_label }}</span>
+          <span class="cart-shipping-widget__amount">{{ national_price }}</span>
         </div>
-
-        <div class="cart-shipping-widget__region" data-shipping-region="national">
-          <div class="cart-shipping-widget__region-header">
-            <span class="cart-shipping-widget__city">{{ national_label }}</span>
-            <span class="cart-shipping-widget__amount">{{ national_price }}</span>
-          </div>
-          <div class="cart-shipping-widget__track" aria-hidden="true">
-            <span class="cart-shipping-widget__fill" data-shipping-fill="national" style="width: 0%;"></span>
-          </div>
-          <p class="cart-shipping-widget__hint" data-shipping-hint="national">{{ pending_text }}</p>
+        <div class="cart-shipping-widget__track" aria-hidden="true">
+          <span class="cart-shipping-widget__fill" data-shipping-fill="national" style="width: {{ national_progress }}%;"></span>
         </div>
+        <p class="cart-shipping-widget__hint" data-shipping-hint="national">{{ national_hint }}</p>
       </div>
     </div>
+
+    <p class="cart-shipping-widget__done">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+      </svg>
+      <span>
+        <strong>{{ unlocked_text }}</strong>
+        <span class="cart-shipping-widget__scope">{{ bogota_label }} y {{ national_label }} · Válido de 0 – {{ max_weight }} KG</span>
+      </span>
+    </p>
   </free-ship-progress-bar>
 {%- endif -%}
