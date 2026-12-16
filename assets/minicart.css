@@ -176,6 +176,24 @@ html:has(.header__minicart.show_popup).open-minicart .tingle-enabled {
 .cart-shipping-widget:not(:has(.cart-shipping-widget__region:not(.is-unlocked))) :is(.cart-shipping-widget__header, .cart-shipping-widget__regions) {
   display: none;
 }
+.minicart__notice {
+  padding: 15px 30px;
+  border-top: 1px solid var(--color-border);
+  color: #555555;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.minicart__notice-heading {
+  margin: 0 0 4px;
+  color: #1a1a1a;
+  font-weight: 700;
+}
+.minicart__notice-text p {
+  margin: 0 0 6px;
+}
+.minicart__notice-text p:last-child {
+  margin-bottom: 0;
+}
 /* The floating chat launcher sits on top of the checkout button while the drawer is open. */
 .open-minicart :is(.hs-chat-trigger, .diyvape-chat-trigger, #retailcrm-consultant-app, chat-widget) {
   display: none !important;
@@ -469,13 +487,13 @@ minicart-wishlist-action.loading .minicart__wishlist-btn {
 
 /* ─────────────────────────────────────────────────────────────
    Cart drawer on phones and short screens
-   Only the header stays in place. Shipping strip, products,
-   add-ons and totals scroll together, so nothing pinned takes
-   height away from the products (a folded passport-style foldable
-   is about 580 px tall). While everything fits, the totals still
-   sit at the bottom of the screen. The height query covers
-   unfolded foldables and short laptop windows, which are wide
-   but not tall.
+   The header stays on top and a slim pay bar (terms, total, pay
+   button) at the bottom. Everything between them scrolls as one
+   page: shipping strip, products, recommendations, add-ons and
+   the legal notice, so nothing else pinned takes height away from
+   the products (a folded passport-style foldable is about 580 px
+   tall). The height query covers unfolded foldables and short
+   laptop windows, which are wide but not tall.
    ───────────────────────────────────────────────────────────── */
 @media (max-width: 767.98px), (max-height: 700px) {
   .minicart .minicart__header {
@@ -489,20 +507,60 @@ minicart-wishlist-action.loading .minicart__wishlist-btn {
   }
 
   .cart-shipping-widget {
-    padding: 8px 20px;
+    padding: 6px 20px;
+  }
+  .cart-shipping-widget__icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .cart-shipping-widget__title,
+  .cart-shipping-widget__done {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .cart-shipping-widget__subtitle {
+    line-height: 16px;
+  }
+  .cart-shipping-widget__regions {
+    margin-top: 4px;
+  }
+  .cart-shipping-widget__region-header {
+    margin-bottom: 3px;
+  }
+  .cart-shipping-widget__track {
+    height: 3px;
+  }
+  .cart-shipping-widget__hint {
+    margin-top: 3px;
+    line-height: 1.25;
+  }
+  .cart-shipping-widget__scope {
+    line-height: 14px;
   }
 
   .minicart .bls__drawer .minicart__scroll {
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  /* Grows to push the totals to the bottom of a short cart, never shrinks: a long cart scrolls instead. */
-  .minicart .bls__drawer .minicart__scroll > #minicart-form,
-  .minicart .bls__drawer .minicart__scroll > #minicart-form > .overflow-y-scroll {
+  /* The form fills the screen on a short cart, so the pay bar rests at the bottom, and never shrinks:
+     a long cart scrolls instead. clip still hides the closed note and coupon panels; hidden would make
+     the form the scrollport the sticky pay bar measures against, and the bar would never stick. */
+  .minicart .bls__drawer .minicart__scroll > #minicart-form {
     flex: 1 0 auto;
+    overflow: clip;
   }
-  .minicart .bls__drawer .minicart__scroll > #minicart-form > .overflow-y-scroll {
-    overflow: visible;
+  /* List wrapper and footer dissolve into the form's column: the legal notice can then follow the
+     add-ons, and the pay bar sticks to the bottom of the screen instead of the end of the footer. */
+  .minicart .bls__drawer .minicart__scroll > #minicart-form > .overflow-y-scroll,
+  .minicart .bls__drawer .minicart__scroll .cart-footer {
+    display: contents;
+  }
+  .minicart .bls__drawer .minicart__scroll #minicart {
+    flex: none;
+    padding-top: 10px;
+  }
+  .minicart .bls__drawer .minicart__scroll .minicart__notice {
+    order: 1;
   }
   /* Note and coupon panels are anchored to the end of the cart, which can be taller than the screen. */
   .minicart .bls__drawer .minicart__scroll .cart__addon-content {
@@ -513,37 +571,56 @@ minicart-wishlist-action.loading .minicart__wishlist-btn {
     padding-top: 0;
   }
   .minicart #minicart-form > .overflow-y-scroll {
-    padding-top: 12px;
+    padding-top: 10px;
   }
   .minicart .minicart-body {
     padding-inline: 20px;
-    padding-bottom: 12px;
+    padding-bottom: 10px;
+  }
+  .minicart .minicart__notice {
+    padding: 10px 20px 12px;
+    font-size: 11px;
   }
 
   .minicart .cart-item {
-    gap: 12px;
-    margin-bottom: 12px;
-    padding-bottom: 12px;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
   }
   .minicart .minicart__product__image {
-    width: 8rem;
+    width: 6.4rem;
   }
   .minicart .minicart__product-name {
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.25;
   }
   .minicart .minicart__item-variant,
   .minicart .cart-item .discounts,
   .minicart .minicart__item-prices {
-    line-height: 1.35;
+    line-height: 1.3;
+  }
+  .minicart .minicart__item-variant .product-option,
+  .minicart .cart-item .discounts__discount {
+    font-size: 12px;
   }
   .minicart .minicart__item-prices {
-    margin-top: 2px;
+    margin-top: 1px;
+    font-size: 14px;
   }
-  /* Edit and remove sit side by side, each 14 px icon inside a 36 px tap target. */
+  .minicart .minicart__item-original-price {
+    font-size: 13px;
+  }
+  .minicart .minicart__actions {
+    margin-top: 4px;
+  }
+  .minicart .cart-item quantity-input .quantity-input {
+    --input-height: 28px !important;
+    font-size: 14px;
+  }
+  /* Edit and remove sit side by side, each 14 px icon inside a 32 px tap target. */
   .minicart .minicart-body .minicart__bottom {
-    inset-inline-end: -11px;
-    bottom: 0;
+    inset-inline-end: -9px;
+    bottom: -1px;
     flex-direction: row;
     align-items: center;
     transform: none;
@@ -553,8 +630,8 @@ minicart-wishlist-action.loading .minicart__wishlist-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
   }
   .minicart .minicart__bottom .icon-rotator {
     margin: auto;
@@ -625,6 +702,79 @@ minicart-wishlist-action.loading .minicart__wishlist-btn {
     padding: 10px 14px;
     font-size: 14px;
     min-height: 46px;
+  }
+
+  /* Pay bar: the terms checkbox on its own row, then total, cart link and pay button. */
+  .minicart .bls__drawer .minicart__scroll .drawer-bottom {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    order: 2;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: auto;
+    padding: 8px 20px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 -6px 14px rgba(0, 0, 0, 0.06);
+  }
+  .bls__drawer .minicart__scroll .drawer-bottom .cart-summary {
+    grid-column: 1 / -1;
+  }
+  .bls__drawer .minicart__scroll .drawer-bottom .cart-summary:not(:has(li)) {
+    display: none;
+  }
+  .bls__drawer .minicart__scroll .drawer-bottom .terms-conditions {
+    order: 1;
+    grid-column: 1 / -1;
+    align-items: center;
+    margin: 0 !important;
+  }
+  .bls__drawer .minicart__scroll .drawer-bottom .cart-ctas-row {
+    display: contents;
+  }
+  /* Secondary to paying: a text link, with a 24 px tall target. */
+  .bls__drawer .minicart__scroll .drawer-bottom .viewcart {
+    order: 3;
+    grid-column: 2;
+    justify-self: center;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .bls__drawer .minicart__scroll .drawer-bottom .subtotal {
+    order: 2;
+    grid-column: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin: 0;
+  }
+  .bls__drawer .minicart__scroll .drawer-bottom .subtotal h5 {
+    color: #555555;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .bls__drawer .minicart__scroll .drawer-bottom .subtotal .subtotal-price {
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .bls__drawer .minicart__scroll .drawer-bottom .btn-checkout {
+    order: 4;
+    grid-column: 3;
+    min-width: 14rem;
+    min-height: 44px;
+    padding: 8px 24px;
+    font-size: 15px;
   }
 }
 .popup_cart.open {

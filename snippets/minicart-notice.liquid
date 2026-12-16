@@ -1,0 +1,19 @@
+{%- comment -%}
+  Legal notice at the end of the cart drawer (theme settings, Cart). Rendered from
+  snippets/minicart.liquid and from sections/minicart-form.liquid, which is the copy the drawer
+  re-renders after every cart change: keep both calls.
+{%- endcomment -%}
+{%- liquid
+  assign notice_heading = settings.minicart_notice_heading
+  assign notice_text = settings.minicart_notice_text
+-%}
+{%- if notice_heading != blank or notice_text != blank -%}
+  <div class="minicart__notice">
+    {%- if notice_heading != blank -%}
+      <p class="minicart__notice-heading">{{ notice_heading }}</p>
+    {%- endif -%}
+    {%- if notice_text != blank -%}
+      <div class="minicart__notice-text">{{ notice_text }}</div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
