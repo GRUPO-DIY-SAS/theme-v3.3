@@ -1413,6 +1413,21 @@
       },
       {
         "type": "header",
+        "content": "Aviso legal del carrito lateral",
+        "info": "Se muestra al final del carrito lateral, antes de la barra de pago. Vacío: no se muestra."
+      },
+      {
+        "type": "text",
+        "id": "minicart_notice_heading",
+        "label": "Título del aviso"
+      },
+      {
+        "type": "richtext",
+        "id": "minicart_notice_text",
+        "label": "Texto del aviso"
+      },
+      {
+        "type": "header",
         "content": "⏰ Widget interactivo (PDP + página /cart)",
         "info": "Estos valores son compartidos entre el widget rico del PDP y el widget en la página de carrito. Para overrides puntuales por producto, edita el bloque 'Delivery & Return' en cada plantilla."
       },
