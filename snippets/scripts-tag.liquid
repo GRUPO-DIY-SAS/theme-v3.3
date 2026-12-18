@@ -1,10 +1,17 @@
 {%- liquid
   assign t = template | split: '.' | first
 -%}
+{%- comment -%}
+  cart-components.js goes as its own script, ahead of theme.js and with the same module
+  semantics. theme.js used to import it by relative path, which resolves WITHOUT the ?v= of
+  asset_url: the CDN serves it with a one-year max-age, so a change to that file never reached
+  anyone who already had it cached. It also only started downloading once theme.js had arrived.
+{%- endcomment -%}
 {%- if defer -%}
   <script>
     window.diyvapeDeferredAssets.push(
       { type: 'script', src: {{ 'tingle.js' | asset_url | json }} },
+      { type: 'script', src: {{ 'cart-components.js' | asset_url | json }}, module: true },
       { type: 'script', src: {{ 'theme.js' | asset_url | json }}, module: true }
       {%- case t -%}
         {%- when 'collection' -%}
@@ -30,6 +37,7 @@
   </script>
 {%- else -%}
   <script src="{{ 'tingle.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'cart-components.js' | asset_url }}" defer="defer" type="module"></script>
   <script src="{{ 'theme.js' | asset_url }}"  defer="defer" type="module"></script>
   {%- case t -%}
     {%- when 'collection' -%}
