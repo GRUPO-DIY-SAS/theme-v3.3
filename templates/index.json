@@ -1083,7 +1083,7 @@
           "type": "subheading",
           "name": "t:sections.all.contents.subheading.label",
           "settings": {
-            "subheading": "4 tiendas físicas en Bogotá",
+            "subheading": "3 tiendas físicas en Bogotá",
             "font_size": 16,
             "font_weight": "subheading_weight",
             "uppercase": true,
@@ -1105,7 +1105,7 @@
         "description_L9UpLU": {
           "type": "description",
           "settings": {
-            "text": "<p>No somos solo una tienda online. Visítanos en nuestras sedes DIY 85, DIY 140, Salitre y Colina. Atención de lunes a sábado, 10am a 7:30pm.</p>",
+            "text": "<p>No somos solo una tienda online. Visítanos en nuestras sedes DIY 85, DIY 140 y Salitre. Atención de lunes a sábado, 10am a 7:30pm.</p>",
             "font_size": 18,
             "font_weight": "body_weight",
             "spacing_bottom": 10
@@ -1334,80 +1334,12 @@
             "description_tYpzKF",
             "button_qPAm8f"
           ]
-        },
-        "group_media_content_REM9EF": {
-          "type": "_group-media-content",
-          "name": "t:blocks.names.media_with_text",
-          "settings": {
-            "color_scheme": "scheme-25500afe-f810-44c8-b7cd-8bc90ff950d9",
-            "content_width": "25%",
-            "media_type": "image",
-            "image": "shopify://shop_images/5-678138928ec68.webp",
-            "mobile_image": "shopify://shop_images/5-678138928ec68.webp",
-            "image_link": "https://maps.app.goo.gl/pM2KGBtTopCELAgj8",
-            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-            "autoplay": true,
-            "video_ratio": "16/9",
-            "overlay_opacity": 0,
-            "content_type": "below",
-            "content_alignment": "center",
-            "content_position": "top-left",
-            "content_padding_block": 10,
-            "content_padding_inline": 10,
-            "content_mobile_image": false
-          },
-          "blocks": {
-            "heading_ihT6C6": {
-              "type": "heading",
-              "settings": {
-                "heading": "DIY Vape Shop Colina",
-                "font_size": 16,
-                "font_weight": "subheading_weight",
-                "uppercase": false,
-                "spacing_bottom": 20
-              },
-              "blocks": {}
-            },
-            "description_gKjMwV": {
-              "type": "description",
-              "name": "t:blocks.general.text.name",
-              "settings": {
-                "text": "<p><a href=\"https://maps.app.goo.gl/pM2KGBtTopCELAgj8\" target=\"_blank\" title=\"DIY Vape Shop Colina Camprestre\">Cll 138 # 55-49</a></p>",
-                "font_size": 14,
-                "font_weight": "body_weight",
-                "spacing_bottom": 10
-              },
-              "blocks": {}
-            },
-            "button_bjxXCT": {
-              "type": "button",
-              "settings": {
-                "show_full_width": false,
-                "first_button_label": "Ver ubicación",
-                "first_button_link": "https://maps.app.goo.gl/pM2KGBtTopCELAgj8",
-                "first_button_aria_label": "Ver ubicación de DIY Vape Shop Colina",
-                "first_button_type": "outline",
-                "second_button_label": "",
-                "second_button_link": "",
-                "second_button_aria_label": "",
-                "second_button_type": "primary",
-                "spacing_bottom": 10
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "heading_ihT6C6",
-            "description_gKjMwV",
-            "button_bjxXCT"
-          ]
         }
       },
       "block_order": [
         "group_media_content_CxLmbE",
         "group_media_content_pFkFXQ",
-        "group_media_content_7tb4XG",
-        "group_media_content_REM9EF"
+        "group_media_content_7tb4XG"
       ],
       "name": "t:sections.multi_content.name",
       "settings": {

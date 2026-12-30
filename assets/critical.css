@@ -4257,6 +4257,13 @@ nav.mobile {
   }
 }
 
+/* A row its blocks do not fill (three cards of 25 %, one of 50 %) sits centred instead of against the left edge. */
+@media (min-width: 768px) {
+  multi-content:not(.swiper) {
+    justify-content: center;
+  }
+}
+
 /* idea product */
 .idea-product-list {
   --color-text: #444444;

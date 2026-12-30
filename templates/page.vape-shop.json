@@ -993,7 +993,7 @@
             "heading_mm77nn": {
               "type": "heading",
               "settings": {
-                "heading": "DIY Vape Shop Colina",
+                "heading": "DIY Vape Shop Salitre",
                 "font_size": 16,
                 "font_weight": "heading_weight",
                 "uppercase": false,
@@ -1032,78 +1032,12 @@
             "description_oo88pp",
             "button_qq99rr"
           ]
-        },
-        "group_media_content_j1k2l3": {
-          "type": "_group-media-content",
-          "name": "t:blocks.names.media_with_text",
-          "settings": {
-            "color_scheme": "",
-            "content_width": "25%",
-            "media_type": "image",
-            "image": "shopify://shop_images/5-678138928ec68.webp",
-            "mobile_image": "shopify://shop_images/5-678138928ec68.webp",
-            "image_link": "https://maps.app.goo.gl/pM2KGBtTopCELAgj8",
-            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-            "autoplay": true,
-            "video_ratio": "16/9",
-            "overlay_opacity": 0,
-            "content_type": "below",
-            "content_alignment": "center",
-            "content_position": "top-left",
-            "content_padding_block": 10,
-            "content_padding_inline": 10,
-            "content_mobile_image": false
-          },
-          "blocks": {
-            "heading_ss00tt": {
-              "type": "heading",
-              "settings": {
-                "heading": "DIY Vape Shop Salitre",
-                "font_size": 16,
-                "font_weight": "heading_weight",
-                "uppercase": false,
-                "spacing_bottom": 20
-              },
-              "blocks": {}
-            },
-            "description_uu11vv": {
-              "type": "description",
-              "name": "t:blocks.general.text.name",
-              "settings": {
-                "text": "<p><a href=\"https://maps.app.goo.gl/pM2KGBtTopCELAgj8\" target=\"_blank\" title=\"DIY Vape Shop Colina Camprestre\">Cll 138 # 55-49</a></p>",
-                "font_size": 14,
-                "font_weight": "body_weight",
-                "spacing_bottom": 10
-              },
-              "blocks": {}
-            },
-            "button_ww22xx": {
-              "type": "button",
-              "settings": {
-                "show_full_width": false,
-                "first_button_label": "Ver ubicación",
-                "first_button_link": "https://maps.app.goo.gl/pM2KGBtTopCELAgj8",
-                "first_button_type": "outline",
-                "second_button_label": "",
-                "second_button_link": "",
-                "second_button_type": "primary",
-                "spacing_bottom": 10
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "heading_ss00tt",
-            "description_uu11vv",
-            "button_ww22xx"
-          ]
         }
       },
       "block_order": [
         "group_media_content_1a2b3c",
         "group_media_content_4d5e6f",
-        "group_media_content_7g8h9i",
-        "group_media_content_j1k2l3"
+        "group_media_content_7g8h9i"
       ],
       "disabled": true,
       "name": "t:sections.multi_content.name",
