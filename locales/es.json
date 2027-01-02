@@ -817,7 +817,8 @@
         "cash_on_delivery_label": "Pago contra entrega en efectivo (Ciudades Principales) "
       },
       "marketing": {
-        "accept_sms_checkbox_label": "Enviarme notificaciones por WhatsApp"
+        "accept_sms_checkbox_label": "Enviarme notificaciones por WhatsApp",
+        "accept_whatsapp_marketing_checkbox_label": "Enviarme notificaciones por WhatsApp "
       }
     },
     "notices": {
